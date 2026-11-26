@@ -55,3 +55,10 @@ test("Lock-In value: a spiky player outranks a steady one with the same average"
   // ranking by points per game is unchanged (tie on average falls back to total)
   assert.equal(rankPlayers([steady, spiky], { by: "pg" }).list.length, 2);
 });
+
+test("Lock-In pool: deep-bench players don't inflate everyone's spike factor", async () => {
+  const { lockPool, LOCK_POOL_TOP } = await import("../js/rankings.js");
+  const starters = Array.from({ length: LOCK_POOL_TOP }, (_, i) => [50 + (i % 7), 45, 55, 48, 52, 50, 47, 53]);
+  const bench = Array.from({ length: 200 }, () => [5, 40, 3, 30, 4, 2, 35, 6]);   // 15-point guys who sometimes score 40
+  assert.equal(lockPool([...starters, ...bench]).typical, lockPool(starters).typical);
+});
