@@ -92,18 +92,21 @@ export const autoMinGames = (teamGames) => Math.max(1, Math.floor(teamGames * 0.
 // Lock-In value = FP/G x spike factor. The spike factor is what the lock math expects you to keep in a 3-4 game
 // week, as a multiple of his average: V1 = average, Vk = average of max(game, V(k-1)), factor = (V3 + V4) / 2,
 // worked out on his games divided by his average. Few games say little, so his games are blended with the
-// league's typical spread (every game of every player with 8+ games, as game / his average), weighted
-// n : 10 (5 games = one third his own, 20 games = two thirds).
-export const LOCK_PRIOR = 10, LOCK_POOL_MIN = 8;
+// league's typical spread, weighted n : 10 (5 games = one third his own, 20 games = two thirds).
+// The typical spread comes from fantasy-relevant players only: the top 150 by points per game with 8+ games
+// (10 teams x 15 roster spots). Deep-bench players swing far more relative to their average (a 15-point
+// player who scores 40) and would inflate everyone's factor.
+export const LOCK_PRIOR = 10, LOCK_POOL_MIN = 8, LOCK_POOL_TOP = 150;
 
-/** The league's typical spread: sorted game/average ratios with prefix sums, so E[max(x, v)] is a quick lookup. */
+/** The league's typical spread (top 150 players by points per game, 8+ games): sorted game/average ratios with prefix sums, so E[max(x, v)] is a quick lookup. */
 export function lockPool(gameLists) {
   const xs = [];
-  for (const fps of gameLists) {
-    if (fps.length < LOCK_POOL_MIN) continue;
-    const mu = fps.reduce((a, b) => a + b, 0) / fps.length;
-    if (mu > 0) for (const x of fps) xs.push(x / mu);
-  }
+  const top = gameLists.filter((fps) => fps.length >= LOCK_POOL_MIN)
+    .map((fps) => ({ fps, mu: fps.reduce((a, b) => a + b, 0) / fps.length }))
+    .filter((p) => p.mu > 0)
+    .sort((a, b) => b.mu - a.mu)
+    .slice(0, LOCK_POOL_TOP);
+  for (const { fps, mu } of top) for (const x of fps) xs.push(x / mu);
   xs.sort((a, b) => a - b);
   const pre = [0]; for (const x of xs) pre.push(pre[pre.length - 1] + x);
   // average over the pool of max(x, v)

@@ -28,7 +28,7 @@ Read this first. It carries the decisions and context from earlier sessions so a
 
 ## Rankings (js/rankings.js)
 - Modes: points per game (default, also the lineup badges), **Lock-In value**, season total.
-- Lock-In value = FP/G × spike factor. Spike factor = (V3 + V4)/2 of the lock math run on his games ÷ his average, blended with the league pool (every game of every player with 8+ games, as game/avg), weighted n : 10. League typical ≈ ×1.31.
+- Lock-In value = FP/G × spike factor. Spike factor = (V3 + V4)/2 of the lock math run on his games ÷ his average, blended with the league pool (every game of the top 150 players by FP/G with 8+ games, as game/avg; deep-bench players are left out because they swing far more and inflated everyone's factor), weighted n : 10. Typical ≈ ×1.28. Trade math should use `rankPlayers(..., { by: "lock" })` from js/rankings.js so it matches the site.
 - The snapshot job writes `rankings/{league}/latest.json` and `latest.csv` on the data branch (includes lockValue, spikeFactor, lockRank) so other agents can read them:
   https://raw.githubusercontent.com/Nattieon/alpha-scout-app/data/rankings/1411809868335112192/latest.json
 
