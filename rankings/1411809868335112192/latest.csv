@@ -151,7 +151,7 @@ rank,name,team,pos,games,fpPerGame,lockValue,spikeFactor,lockRank,total,minPerGa
 150,Toumani Camara,POR,PF/SF/SG,19,26.35,37.34,1.417,141,500.65,30.05,29.14,1st SEED DESTROYER,146,-4
 151,Alex Caruso,OKC,PF/SF,14,26.35,36.84,1.398,147,368.85,20.16,28.01,Free agent,169,18
 152,Kel'el Ware,MIL,C/PF,21,26.29,37.86,1.44,134,552,19.75,37.15,Bron Killer,177,25
-153,Meleek Thomas,CLE,PG/SF/SG,16,26.23,33.98,1.295,169,419.75,23.03,24.38,1st SEED DESTROYER,135,-18
+153,Meleek Thomas,CLE,PG/SF/SG,16,26.23,33.98,1.295,169,419.75,23.03,24.38,Free agent,135,-18
 154,Terrence Shannon Jr.,MIN,PF/SF/SG,17,26.23,36.29,1.383,154,445.95,23.29,26.06,Patriot,138,-16
 155,Julian Champagnie,SAS,PF/SF/SG,20,25.97,34.93,1.345,164,519.4,27.2,29.72,BillVu,163,8
 156,John Collins,DET,C/PF,18,25.92,37.03,1.429,144,466.5,25.67,30.78,Free agent,158,2
@@ -162,7 +162,7 @@ rank,name,team,pos,games,fpPerGame,lockValue,spikeFactor,lockRank,total,minPerGa
 161,Jordan Goodwin,PHX,SF/SG,14,25.15,33.58,1.335,172,352.15,20.49,21.96,Free agent,145,-16
 162,Javon Small,MEM,PG/SG,12,25.08,35.16,1.402,163,300.9,21.04,23.12,Free agent,151,-11
 163,Quenton Jackson,IND,PG/SG,19,25.02,35.71,1.427,158,475.45,21.58,21.19,Free agent,153,-10
-164,Kevin Huerter,DET,SF/SG,18,24.97,36.78,1.473,148,449.4,27.11,24.8,Free agent,166,2
+164,Kevin Huerter,DET,SF/SG,18,24.97,36.78,1.473,148,449.4,27.11,24.8,1st SEED DESTROYER,166,2
 165,Isaiah Joe,DET,SF/SG,8,24.76,35.71,1.442,159,198.05,19.93,31.54,Akari my beloved,214,49
 166,Precious Achiuwa,SAC,C/PF,15,24.69,35.27,1.429,161,370.35,23.05,16.19,Free agent,159,-7
 167,Zaccharie Risacher,DAL,SF,19,24.58,34,1.384,168,466.95,24.13,24.65,Free agent,172,5
@@ -178,7 +178,7 @@ rank,name,team,pos,games,fpPerGame,lockValue,spikeFactor,lockRank,total,minPerGa
 177,Dennis Schröder,CHA,PG/SG,9,23.58,33.77,1.432,170,212.2,29.9,20.11,Free agent,175,-2
 178,Aaron Nesmith,IND,SF/SG,17,23.39,31.91,1.364,186,397.7,27.59,24.22,Free agent,185,7
 179,Charles Bassey,GSW,C,17,23.36,32.84,1.406,178,397.1,16.42,32.1,Free agent,176,-3
-180,Bones Hyland,MIN,PG/SG,20,23.36,33.66,1.441,171,467.15,14.95,23.13,Free agent,192,12
+180,Bones Hyland,MIN,PG/SG,20,23.36,33.66,1.441,171,467.15,14.95,23.13,1st SEED DESTROYER,192,12
 181,Robert Williams III,POR,C,16,23.01,31.6,1.374,190,368.1,16.66,21.85,Free agent,181,0
 182,Isaiah Jackson,LAC,C,17,22.89,33.15,1.448,176,389.15,16.63,16.97,Free agent,170,-12
 183,Egor Dëmin,BKN,PG/SG,13,22.88,34.3,1.5,166,297.4,23.48,21.77,Free agent,191,8
