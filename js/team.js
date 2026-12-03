@@ -141,7 +141,7 @@ function statusMap(raw) {
 }
 
 export async function openTeam(el, { raw, teamName, rosterId, onClose }) {
-  V = { el, raw, teamName, rosterId, onClose };
+  V = { el, raw, teamName, rosterId, myId: rosterId, onClose, mode: V?.mode || "team", sort: V?.sort || "lockSum" };
   el.innerHTML = `<div class="h-head"><h2>Team analyzer</h2><button class="chip" id="ta-close">Back</button></div><div class="skeleton"></div>`;
   el.querySelector("#ta-close").onclick = closeTeam;
   try {
@@ -160,7 +160,67 @@ export async function openTeam(el, { raw, teamName, rosterId, onClose }) {
 }
 export function closeTeam() { V?.onClose?.(); }
 
-function draw() {
+function draw() { if (V.mode === "league") drawLeague(); else drawTeam(); }
+
+const modeTabs = () => `<div class="tabs ta-mode" role="tablist">
+  <button role="tab" data-mode="team" aria-selected="${V.mode === "team"}">One team</button>
+  <button role="tab" data-mode="league" aria-selected="${V.mode === "league"}">League</button></div>`;
+function wire() {
+  V.el.querySelector("#ta-close").onclick = closeTeam;
+  for (const b of V.el.querySelectorAll(".ta-mode button")) b.onclick = () => { V.mode = b.dataset.mode; draw(); };
+}
+
+/** Every team side by side: the headline numbers (sortable) and a slot-by-slot heatmap. */
+function drawLeague() {
+  const { el, a, raw } = V;
+  const name = (id) => V.teamName(raw, id);
+  const cols = [
+    ["lockSum", "Lock-In value", (t) => f1(t.lockSum), true],
+    ["pops", `${CEILING}+ slots / wk`, (t) => f1(t.pops), true],
+    ["deads", "Dead slots / wk", (t) => f1(t.deads), false],
+    ["boost", "Lock-In boost", (t) => `${Math.round(t.boost * 100)}%`, true],
+  ];
+  const [key, , , hiGood] = cols.find((c) => c[0] === V.sort) || cols[0];
+  const teams = [...a.teams].sort((x, y) => (hiGood ? y[key] - x[key] : x[key] - y[key]));
+  const best = Object.fromEntries(cols.map(([k, , , hg]) => [k, (hg ? Math.max : Math.min)(...a.teams.map((t) => t[k]))]));
+  const rows = teams.map((t) => {
+    const diffs = t.lineup.map((x, i) => (x.p?.lock || 0) - a.slotMedian[i]);
+    const w = diffs.indexOf(Math.min(...diffs));
+    return `<tr class="${t.rosterId === V.myId ? "mine" : ""}" data-team="${t.rosterId}">
+      <td><button class="linkish ta-open" data-team="${t.rosterId}">${esc(name(t.rosterId))}</button><div class="pmeta">weakest: ${esc(t.lineup[w].slot)} (${sgn(diffs[w])})</div></td>
+      ${cols.map(([k, , fmt]) => `<td class="num${t[k] === best[k] ? " best" : ""}${k === V.sort ? " sorted" : ""}">${fmt(t)}</td>`).join("")}</tr>`;
+  }).join("");
+  // heatmap: each team's starter in each slot vs the league median for that slot
+  const slots = a.teams[0].lineup.map((x) => x.slot);
+  const cell = (d) => {
+    const k = Math.min(1, Math.abs(d) / 15);
+    const c = d >= 0 ? "var(--lock)" : "var(--risk)";
+    return `style="background: color-mix(in srgb, ${c} ${Math.round(k * 55)}%, transparent)"`;
+  };
+  const heat = teams.map((t) => `<tr class="${t.rosterId === V.myId ? "mine" : ""}">
+      <td class="hn">${esc(name(t.rosterId))}</td>
+      ${t.lineup.map((x, i) => { const d = (x.p?.lock || 0) - a.slotMedian[i]; return `<td class="hc" ${cell(d)} title="${esc(x.p?.name || "Empty")}: ${f1(x.p?.lock || 0)} (${sgn(d)} vs league)">${sgn(d).replace(".0", "")}</td>`; }).join("")}</tr>`).join("");
+
+  el.innerHTML = `
+    <div class="h-head"><h2>Team analyzer</h2><button class="chip" id="ta-close">Back</button></div>
+    ${modeTabs()}
+    <p class="muted rk-sub">Every team's best healthy lineup by Lock-In value. Tap a column to sort, tap a team to open it. Best in each column in bold.</p>
+    <div class="rk-wrap"><table class="rk-table ta-league">
+      <thead><tr><th>Team</th>${cols.map(([k, label]) => `<th class="num"><button class="linkish ta-sort${k === V.sort ? " on" : ""}" data-sort="${k}">${esc(label)}</button></th>`).join("")}</tr></thead>
+      <tbody>${rows}</tbody></table></div>
+    <section class="ta-card">
+      <h3>Slot heatmap</h3>
+      <p class="muted rk-sub">Each team's starter in each slot vs the league's median starter there (Lock-In value). Green = strong, red = weak. A team that's red where you're deep is a natural trade partner.</p>
+      <div class="rk-wrap"><table class="rk-table ta-heat">
+        <thead><tr><th>Team</th>${slots.map((s) => `<th class="num">${esc(s)}</th>`).join("")}</tr></thead>
+        <tbody>${heat}</tbody></table></div>
+    </section>`;
+  wire();
+  for (const b of el.querySelectorAll(".ta-sort")) b.onclick = () => { V.sort = b.dataset.sort; draw(); };
+  for (const b of el.querySelectorAll(".ta-open")) b.onclick = () => { V.rosterId = Number(b.dataset.team); V.mode = "team"; draw(); window.scrollTo(0, 0); };
+}
+
+function drawTeam() {
   const { el, a, raw } = V;
   const t = a.teams.find((x) => x.rosterId === V.rosterId) || a.teams[0];
   const n = a.teams.length;
@@ -194,6 +254,7 @@ function draw() {
 
   el.innerHTML = `
     <div class="h-head"><h2>Team analyzer</h2><button class="chip" id="ta-close">Back</button></div>
+    ${modeTabs()}
     <div class="rk-controls"><label class="f">Team <select id="ta-team">${opts}</select></label></div>
     <p class="muted rk-sub">Best healthy lineup by Lock-In value (the score you'd expect to keep in a 3–4 game week), this season's games, your league's scoring.
       ${t.out.length ? `Left out as injured: ${t.out.map((o) => `${esc(o.name || "player")} (${esc(o.status || "Out")})`).join(", ")}.` : ""}</p>
@@ -227,6 +288,6 @@ function draw() {
         ${t.boost > a.league.boost + 0.01 ? "Your spiky players get more from being able to lock their best game." : t.boost < a.league.boost - 0.01 ? "Your lineup is steady: high floors, but Lock-In's ability to keep a big game helps you less than most." : ""}</p>
       <p class="muted rk-sub">Spikiest: ${spiky.slice(0, 3).map((x) => `${esc(x.p.name)} ×${x.p.spike.toFixed(2)}`).join(", ")} · Steadiest: ${spiky.slice(-3).reverse().map((x) => `${esc(x.p.name)} ×${x.p.spike.toFixed(2)}`).join(", ")}</p>
     </section>`;
-  el.querySelector("#ta-close").onclick = closeTeam;
+  wire();
   el.querySelector("#ta-team").onchange = (e) => { V.rosterId = Number(e.target.value); draw(); };
 }
