@@ -32,6 +32,11 @@ Read this first. It carries the decisions and context from earlier sessions so a
 - The snapshot job writes `rankings/{league}/latest.json` and `latest.csv` on the data branch (includes lockValue, spikeFactor, lockRank) so other agents can read them:
   https://raw.githubusercontent.com/Nattieon/alpha-scout-app/data/rankings/1411809868335112192/latest.json
 
+## Team analyzer (js/team.js)
+- "Team" button next to Rankings. Best healthy lineup by Lock-In value (exact search), slots arranged so each slot means the same on every team (PG = best point guard; specific positions, then G/F, then UTIL), compared with the league median per slot.
+- Ceiling & floor: share of games 60+ and under 35; per 3-game week: P(at least one 60+), P(all under 35 = dead slot). "Lock-In boost" = Lock-In lineup / average lineup - 1 vs the league.
+- Possible next parts (not built): injury exposure & depth, weekly schedule, upgrade suggestions.
+
 ## Trade valuation he uses
 - Value over replacement = Lock-In value minus the best free agent's Lock-In value.
 - Roster-aware mode: compare his top-10 lineup sums before and after the trade. In a 2-for-1 he cuts his worst player (keeps one slot open for streaming); the other team cuts its worst player or adds the best free agent.
@@ -39,6 +44,9 @@ Read this first. It carries the decisions and context from earlier sessions so a
 
 ## League managers: names to use in group-chat content
 Cong (BocuaQuan, roster 3), Quan (anhquannghiem, 6), Trung (thaotheaccountant, 2), Jason (Nattieon, 7), Lam (Bachbachbitches, 1, commissioner), Tommy (bringbackbensimmons, 5), Hoang Anh (3ggr0ll, 4), Sang (cookmyass, 9), Tu (CEOatTOMFOOLERY, 10), Bill (BillVu, 8). Team names change often; go by roster id and username.
+
+## Troubleshooting
+- Pushes failing with 403 while reading works: Jason's GitHub account had dropped off the repo; re-adding the account to the repo fixed it (reconnecting the connector alone did not). Test with `git push --dry-run` before real pushes.
 
 ## Known Sleeper quirks
 - League IR allows Out, Suspended and DNR only. When an IR player becomes healthy Sleeper should lock the roster, but this season it doesn't seem to enforce it (several managers moved lineups with a healthy player on IR).

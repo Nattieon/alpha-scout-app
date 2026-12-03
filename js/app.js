@@ -2,6 +2,7 @@ import * as S from "./sleeper.js?v=__V__";
 import { buildModel, DEFAULTS, dow, md, normalizeMarks, todayET } from "./model.js?v=__V__";
 import { openHistory } from "./history.js?v=__V__";
 import { openRankings, rankMap, seasonPlayers } from "./rankings.js?v=__V__";
+import { openTeam } from "./team.js?v=__V__";
 import { LAB } from "./lab.js?v=__V__";
 
 const $ = (id) => document.getElementById(id);
@@ -94,7 +95,7 @@ async function findLeagues(username, { auto = false, asMe = false } = {}) {
 // ------------------------------------------------------------------ league
 async function openLeague(username, leagueId, rosterId = null) {
   closeSwitcher();
-  $("history").hidden = true; $("rankings").hidden = true;
+  $("history").hidden = true; $("rankings").hidden = true; $("team").hidden = true;
   $("onboard").hidden = true; $("dash").hidden = false; $("nav").hidden = false; setNav("dash");
   $("board").innerHTML = '<div class="skeleton"></div>';
   ["ask", "todo"].forEach((id) => ($(id).innerHTML = ""));
@@ -174,22 +175,32 @@ function showRankings() {
   for (const r of raw.rosters) for (const pid of [...(r.players || []), ...(r.reserve || [])]) owners[pid] = { rosterId: r.roster_id, team: teamName(raw, r.roster_id) };
   const m = me();
   const mine = m && raw.rosters.find((r) => r.owner_id === m.user_id || (r.co_owners || []).includes(m.user_id));
-  $("dash").hidden = true; $("history").hidden = true; $("rankings").hidden = false; setNav("rank");
+  $("dash").hidden = true; $("history").hidden = true; $("rankings").hidden = false; $("team").hidden = true; setNav("rank");
   window.scrollTo(0, 0);
   openRankings($("rankings"), { scoring: raw.league.scoring_settings, owners, myRosterId: mine?.roster_id ?? myRosterId(raw.rosters), leagueName: raw.league.name,
     onClose: showDash });
 }
-function setNav(which) { for (const k of ["dash", "rank", "hist"]) { const b = $(`nav-${k}`); if (k === which) b.setAttribute("aria-current", "page"); else b.removeAttribute("aria-current"); } }
-function showDash() { $("history").hidden = true; $("rankings").hidden = true; $("dash").hidden = false; setNav("dash"); refreshRankBadges(); }
+function setNav(which) { for (const k of ["dash", "rank", "team", "hist"]) { const b = $(`nav-${k}`); if (k === which) b.setAttribute("aria-current", "page"); else b.removeAttribute("aria-current"); } }
+function showDash() { $("history").hidden = true; $("rankings").hidden = true; $("team").hidden = true; $("dash").hidden = false; setNav("dash"); refreshRankBadges(); }
 $("nav-dash").addEventListener("click", () => { closeSwitcher(); if (ctx?.raw) showDash(); });
 $("nav-rank").addEventListener("click", () => { if (ctx?.raw) showRankings(); });
 $("nav-hist").addEventListener("click", () => { if (ctx?.raw) showHistory(); });
+
+// ------------------------------------------------------------------ team analyzer
+function showTeam() {
+  closeSwitcher();
+  const raw = ctx.raw, m = me();
+  const mine = m && raw.rosters.find((r) => r.owner_id === m.user_id || (r.co_owners || []).includes(m.user_id));
+  $("dash").hidden = true; $("history").hidden = true; $("rankings").hidden = true; $("team").hidden = false; setNav("team");
+  openTeam($("team"), { raw, teamName, rosterId: raw.viewRosterId ?? mine?.roster_id ?? myRosterId(raw.rosters), onClose: showDash });
+}
+$("nav-team").addEventListener("click", () => { if (ctx?.raw) showTeam(); });
 
 function showHistory() {
   closeSwitcher();
   const m = me(), raw = ctx.raw;
   const mine = m && raw.rosters.find((r) => r.owner_id === m.user_id || (r.co_owners || []).includes(m.user_id));
-  $("dash").hidden = true; $("rankings").hidden = true; $("history").hidden = false; setNav("hist");
+  $("dash").hidden = true; $("rankings").hidden = true; $("history").hidden = false; $("team").hidden = true; setNav("hist");
   window.scrollTo(0, 0);
   openHistory($("history"), { leagueId: ctx.leagueId, mineRosterId: mine?.roster_id ?? null, preferRosterId: myRosterId(raw.rosters),
     onClose: showDash });
@@ -244,6 +255,7 @@ function openSwitcher() {
   if ($("sw-mine")) $("sw-mine").onclick = goMine;
   if ($("sw-hist")) $("sw-hist").onclick = showHistory;
   if ($("sw-rank")) $("sw-rank").onclick = showRankings;
+  if ($("sw-team")) $("sw-team").onclick = showTeam;
   el.querySelectorAll(".pair-btn").forEach((b) => (b.onclick = () => {
     const pair = s_pairs.byId.get(Number(b.dataset.pair)) || s_pairs.byId.get(b.dataset.pair);
     // default side: your team if it's in this matchup, else whichever side you're on now, else the first team
