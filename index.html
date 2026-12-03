@@ -136,6 +136,24 @@ html.lab .wrap::before { content: "LAB · experimental formula · separate setti
 .rk-table td.mv { white-space: nowrap; font-size: 13px; }
 @media (max-width: 520px) { .rk-table .hide-s { display: none; } .rk-table td.own { max-width: 7.5em; } .rk-table td, .rk-table th { padding: 7px 5px; } }
 .rk-open { margin-left: 6px; vertical-align: middle; font-size: 12px; }
+.ta-kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr)); gap: 10px; }
+.ta-kpis .kpi { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 12px; display: flex; flex-direction: column; gap: 4px; }
+.ta-kpis .kpi span { font: 600 11px/1.2 var(--display); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+.ta-kpis .kpi b { font: 600 28px/1 var(--display); font-variant-numeric: tabular-nums; }
+.ta-kpis .kpi small { font-size: 12px; color: var(--muted); }
+.ta-card { display: flex; flex-direction: column; gap: 8px; }
+.ta-card h3 { margin: 6px 0 0; font: 600 18px/1.2 var(--display); letter-spacing: .04em; }
+.ta-card p { margin: 0; font-size: 14px; line-height: 1.5; }
+.ta-slots td.slot { font: 600 13px/1 var(--display); letter-spacing: .08em; color: var(--muted); width: 3.5em; }
+.ta-slots tr.weak td { background: color-mix(in srgb, var(--risk) 12%, transparent); }
+.ta-slots td.vsl { width: 40%; min-width: 130px; }
+.ta-slots .vs { display: flex; align-items: center; gap: 8px; }
+.ta-slots .track { flex: 1; min-width: 60px; position: relative; height: 10px; background: var(--raised); border-radius: 5px; }
+.ta-slots .track .mid { position: absolute; left: 50%; top: -2px; bottom: -2px; width: 1px; background: var(--muted); }
+.ta-slots .track .fill { position: absolute; top: 0; bottom: 0; border-radius: 5px; }
+.ta-slots .fill.pos { background: var(--lock); } .ta-slots .fill.neg { background: var(--risk); }
+.ta-slots td.vsl span { width: 3.6em; text-align: right; font-size: 13px; font-variant-numeric: tabular-nums; }
+.ta-slots .up { color: var(--lock); } .ta-slots .down { color: var(--risk); }
 .rkb { font: 600 11px/1 var(--display); letter-spacing: .04em; color: var(--muted); border: 1px solid var(--line); border-radius: 6px; padding: 2px 5px; margin-left: 4px; white-space: nowrap; }
 .rkb.t70 { color: var(--accent); border-color: color-mix(in srgb, var(--accent) 50%, var(--line)); }
 
@@ -292,6 +310,7 @@ label.f input, label.f select { width: 100%; min-width: 0; background: var(--rai
 
   <main id="history" class="history" hidden></main>
   <main id="rankings" class="history rankings" hidden></main>
+  <main id="team" class="history rankings team" hidden></main>
 
   <main id="dash" hidden>
     <section class="board" id="board"><div class="skeleton"></div></section>
@@ -301,7 +320,7 @@ label.f input, label.f select { width: 100%; min-width: 0; background: var(--rai
     <section class="section" id="tonight"></section>
     <section class="section">
       <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
-        <h2>Lineups <button class="chip rk-open" id="open-rankings" type="button">Rankings</button></h2>
+        <h2>Lineups <button class="chip rk-open" id="open-rankings" type="button">Rankings</button> <button class="chip rk-open" id="open-team" type="button">Team</button></h2>
         <div class="tabs" role="tablist">
           <button role="tab" id="tab-me" aria-selected="true">You</button>
           <button role="tab" id="tab-opp" aria-selected="false">Opponent</button>

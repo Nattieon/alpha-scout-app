@@ -2,6 +2,7 @@ import * as S from "./sleeper.js?v=__V__";
 import { buildModel, DEFAULTS, dow, md, normalizeMarks, todayET } from "./model.js?v=__V__";
 import { openHistory } from "./history.js?v=__V__";
 import { openRankings, rankMap, seasonPlayers } from "./rankings.js?v=__V__";
+import { openTeam } from "./team.js?v=__V__";
 import { LAB } from "./lab.js?v=__V__";
 
 const $ = (id) => document.getElementById(id);
@@ -95,7 +96,7 @@ async function findLeagues(username, { auto = false, asMe = false } = {}) {
 // ------------------------------------------------------------------ league
 async function openLeague(username, leagueId, rosterId = null) {
   closeSwitcher();
-  $("history").hidden = true; $("rankings").hidden = true;
+  $("history").hidden = true; $("rankings").hidden = true; $("team").hidden = true;
   $("onboard").hidden = true; $("dash").hidden = false;
   $("board").innerHTML = '<div class="skeleton"></div>';
   ["decide", "swaps", "tonight"].forEach((id) => ($(id).innerHTML = ""));
@@ -182,6 +183,17 @@ function showRankings() {
 }
 $("open-rankings").addEventListener("click", () => { if (ctx?.raw) showRankings(); });
 
+// ------------------------------------------------------------------ team analyzer
+function showTeam() {
+  closeSwitcher();
+  const raw = ctx.raw, m = me();
+  const mine = m && raw.rosters.find((r) => r.owner_id === m.user_id || (r.co_owners || []).includes(m.user_id));
+  $("dash").hidden = true; $("history").hidden = true; $("rankings").hidden = true; $("team").hidden = false;
+  openTeam($("team"), { raw, teamName, rosterId: raw.viewRosterId ?? mine?.roster_id ?? myRosterId(raw.rosters),
+    onClose: () => { $("team").hidden = true; $("dash").hidden = false; } });
+}
+$("open-team").addEventListener("click", () => { if (ctx?.raw) showTeam(); });
+
 function showHistory() {
   closeSwitcher();
   const m = me(), raw = ctx.raw;
@@ -229,7 +241,7 @@ function openSwitcher() {
     `<button class="row-btn" data-recent="${i}"><span>${esc(x.label)}${x.mine ? ' <span class="tag">you</span>' : ""}</span><span class="muted">${esc(x.league)}</span></button>`).join("")}</div></div>` : "";
   el.innerHTML = `
     <div class="sw-head"><b>Switch matchup</b><button class="chip" id="sw-close" aria-label="Close">Close</button></div>
-    <div class="sw-actions">${raw && !viewingMine() && m ? `<button class="btn" id="sw-mine">Back to my matchup</button>` : ""}${raw ? `<button class="btn ghost" id="sw-hist">History</button><button class="btn ghost" id="sw-rank">Rankings</button>` : ""}</div>
+    <div class="sw-actions">${raw && !viewingMine() && m ? `<button class="btn" id="sw-mine">Back to my matchup</button>` : ""}${raw ? `<button class="btn ghost" id="sw-hist">History</button><button class="btn ghost" id="sw-rank">Rankings</button><button class="btn ghost" id="sw-team">Team analyzer</button>` : ""}</div>
     ${leagueHtml}
     <div class="sw-sec"><h3>Leagues</h3>
       <form class="find" id="sw-find"><input id="sw-user" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Any Sleeper username" value="${esc(m?.username || "")}">
@@ -241,6 +253,7 @@ function openSwitcher() {
   if ($("sw-mine")) $("sw-mine").onclick = goMine;
   if ($("sw-hist")) $("sw-hist").onclick = showHistory;
   if ($("sw-rank")) $("sw-rank").onclick = showRankings;
+  if ($("sw-team")) $("sw-team").onclick = showTeam;
   el.querySelectorAll(".pair-btn").forEach((b) => (b.onclick = () => {
     const pair = s_pairs.byId.get(Number(b.dataset.pair)) || s_pairs.byId.get(b.dataset.pair);
     // default side: your team if it's in this matchup, else whichever side you're on now, else the first team
