@@ -35,6 +35,7 @@ Read this first. It carries the decisions and context from earlier sessions so a
 ## Team analyzer (js/team.js)
 - "Team" button next to Rankings. Best healthy lineup by Lock-In value (exact search), slots arranged so each slot means the same on every team (PG = best point guard; specific positions, then G/F, then UTIL), compared with the league median per slot.
 - Ceiling & floor: share of games 60+ and under 35; per 3-game week: P(at least one 60+), P(all under 35 = dead slot). "Lock-In boost" = Lock-In lineup / average lineup - 1 vs the league.
+- "League" tab: every team side by side (Lock-In value, 60+ slots/wk, dead slots/wk, boost; sortable) and a slot heatmap (each team's starter per slot vs league median).
 - Possible next parts (not built): injury exposure & depth, weekly schedule, upgrade suggestions.
 
 ## Trade valuation he uses
