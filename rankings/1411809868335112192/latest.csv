@@ -135,7 +135,7 @@ rank,name,team,pos,games,fpPerGame,lockValue,spikeFactor,lockRank,total,minPerGa
 134,Brayden Burries,MIL,PG/SG,23,27.87,38.2,1.371,122,641.1,23.32,28.54,Free agent,122,-12
 135,Cameron Johnson,DEN,PF/SF/SG,17,27.85,35.85,1.287,147,473.5,29.53,29.02,Free agent,136,1
 136,Jordan Poole,NOP,PG/SG,17,27.81,37.17,1.337,132,472.75,22.26,31.07,Free agent,112,-24
-137,Neemias Queta,BOS,C,22,27.8,35.73,1.285,148,611.5,23.44,25.31,Tu Small,115,-22
+137,Neemias Queta,BOS,C,22,27.8,35.73,1.285,148,611.5,23.44,25.31,Free agent,115,-22
 138,Collin Murray-Boyles,TOR,C/PF,18,27.74,36.77,1.326,139,499.35,23.87,29.08,Free agent,133,-5
 139,Rudy Gobert,MIN,C,21,27.64,35.48,1.284,149,580.5,29.49,33.1,TooHot2Randle,138,-1
 140,De'Anthony Melton,GSW,PG/SG,21,27.53,37.73,1.371,127,578.1,23.24,35.59,1st SEED DESTROYER,139,-1
@@ -148,7 +148,7 @@ rank,name,team,pos,games,fpPerGame,lockValue,spikeFactor,lockRank,total,minPerGa
 147,Tari Eason,HOU,SF/SG,22,26.9,34.82,1.295,157,591.7,23.8,28.13,Free agent,143,-4
 148,Julian Champagnie,SAS,PF/SF/SG,24,26.89,35.07,1.304,155,645.35,27.4,30.91,BillVu,154,6
 149,Pelle Larsson,MIA,SF/SG,18,26.73,35.24,1.319,152,481.05,27.97,19.02,Free agent,119,-30
-150,Collin Gillespie,PHX,PG/SG,21,26.61,36.11,1.357,144,558.75,24.94,25.88,Free agent,140,-10
+150,Collin Gillespie,PHX,PG/SG,21,26.61,36.11,1.357,144,558.75,24.94,25.88,Tuyết Phạm,140,-10
 151,Jamal Shead,TOR,PG/SG,21,26.58,36.79,1.384,138,558.2,23.43,29.95,Tuyết Phạm,161,10
 152,Jalen Green,NOP,SF/SG,20,26.47,35.17,1.329,154,529.3,27.3,27.41,Tu Small,150,-2
 153,Jalen Suggs,ORL,PG,12,26.45,35.42,1.339,151,317.35,28.81,25.75,Akari my beloved,131,-22
@@ -170,7 +170,7 @@ rank,name,team,pos,games,fpPerGame,lockValue,spikeFactor,lockRank,total,minPerGa
 169,Jordan Goodwin,PHX,SF/SG,17,24.16,31.19,1.291,181,410.8,20.76,20.24,Free agent,156,-13
 170,T.J. McConnell,IND,PG,9,24.08,31.98,1.328,174,216.75,14.13,28.09,Free agent,199,29
 171,Buddy Hield,CHI,SG,19,24.08,34.12,1.417,163,457.5,20.21,32.04,Free agent,171,0
-172,Mikal Bridges,NYK,PF/SF/SG,22,24.04,31.84,1.324,176,528.95,28.2,36.27,Free agent,189,17
+172,Mikal Bridges,NYK,PF/SF/SG,22,24.04,31.84,1.324,176,528.95,28.2,36.27,Tu Small,189,17
 173,Keaton Wagler,LAC,PG/SG,21,24,32.06,1.336,173,503.95,21.28,20.66,Free agent,183,10
 174,Zach Edey,MEM,C,18,23.82,30.28,1.271,192,428.8,19.99,21.02,BillVu,169,-5
 175,Jaylen Wells,MEM,SF/SG,24,23.82,32.12,1.348,170,571.6,26.18,22.89,Free agent,168,-7
@@ -198,7 +198,7 @@ rank,name,team,pos,games,fpPerGame,lockValue,spikeFactor,lockRank,total,minPerGa
 197,Luguentz Dort,ATL,SF/SG,22,21.9,30.52,1.394,187,481.8,24.45,22.33,Free agent,190,-7
 198,Oso Ighodaro,PHX,C,19,21.72,27.64,1.273,211,412.75,23.86,23.45,Free agent,191,-7
 199,Kenrich Williams,OKC,C/PF,22,21.65,28.98,1.338,204,476.35,21.65,29.05,Free agent,194,-5
-200,Joan Beringer,MIN,C,23,21.6,30.08,1.393,194,496.8,17.97,30.94,Tuyết Phạm,221,21
+200,Joan Beringer,MIN,C,23,21.6,30.08,1.393,194,496.8,17.97,30.94,Free agent,221,21
 201,Keldon Johnson,SAS,PF/SF,24,21.44,28.28,1.319,206,514.65,23.61,16.27,Free agent,198,-3
 202,Khaman Maluach,PHX,C,21,21.4,27.25,1.273,215,449.45,18.71,22.02,Free agent,204,2
 203,Obi Toppin,IND,PF/SF,19,21.32,27.77,1.303,210,405,20.11,19.77,Free agent,196,-7
