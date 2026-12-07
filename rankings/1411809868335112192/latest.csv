@@ -1,5 +1,5 @@
 rank,name,team,pos,games,fpPerGame,lockValue,spikeFactor,lockRank,total,minPerGame,last5Avg,owner,rankWeekAgo,change
-1,Victor Wembanyama,SAS,C,22,78.53,98.99,1.261,1,1727.65,31.23,85.84,1st SEED DESTROYER,1,0
+1,Victor Wembanyama,SAS,C,22,78.53,98.99,1.261,1,1727.65,31.23,85.84,Playoff MVP,1,0
 2,Luka Dončić,LAL,PG,21,74.96,93.99,1.254,2,1574.15,36.48,72.83,Tu Small,2,0
 3,Nikola Jokić,DEN,C,21,67.51,81.29,1.204,3,1417.8,36.9,66.75,BillVu,3,0
 4,Giannis Antetokounmpo,MIA,C/PF,20,64.93,77.73,1.197,5,1298.6,32.41,62.85,Akari my beloved,4,0
@@ -7,12 +7,12 @@ rank,name,team,pos,games,fpPerGame,lockValue,spikeFactor,lockRank,total,minPerGa
 6,Shai Gilgeous-Alexander,OKC,PG,22,59.88,72.35,1.208,9,1317.35,34.34,60.78,TooHot2Randle,6,0
 7,Scottie Barnes,TOR,PF/SF,15,58.76,72.63,1.236,7,881.4,34.95,72.61,High School Team,8,1
 8,Cade Cunningham,DET,PG,15,57.54,73.77,1.282,6,863.1,34.82,65.43,Jason pls penetrate me,7,-1
-9,Alperen Şengün,HOU,C/PF,21,57.42,71.7,1.249,10,1205.8,33.34,59.48,Bron Killer,10,1
+9,Alperen Şengün,HOU,C/PF,21,57.42,71.7,1.249,10,1205.8,33.34,59.48,I scammed people so what?,10,1
 10,Anthony Davis,WAS,C/PF,20,56.78,69.37,1.222,13,1135.55,34.67,64.43,TooHot2Randle,12,2
-11,Jamal Murray,DEN,PG,20,56.72,72.35,1.276,8,1134.4,36.39,50.29,Jason pls penetrate me,9,-2
-12,Jayson Tatum,BOS,PF/SF,21,56.18,69.62,1.239,12,1179.85,34.74,50.61,Bron Killer,11,-1
+11,Jamal Murray,DEN,PG,20,56.72,72.35,1.276,8,1134.4,36.39,50.29,I scammed people so what?,9,-2
+12,Jayson Tatum,BOS,PF/SF,21,56.18,69.62,1.239,12,1179.85,34.74,50.61,I scammed people so what?,11,-1
 13,Franz Wagner,ORL,PF/SF,21,56.17,69.23,1.232,14,1179.6,36.32,57.23,LeThanos 🧑🏾‍🦲,14,1
-14,Stephen Curry,GSW,PG,10,55.2,70.7,1.281,11,552,26.31,51.16,1st SEED DESTROYER,13,-1
+14,Stephen Curry,GSW,PG,10,55.2,70.7,1.281,11,552,26.31,51.16,Playoff MVP,13,-1
 15,Karl-Anthony Towns,NYK,C/PF,21,53.71,63.78,1.188,16,1127.9,32.68,49.42,Akari my beloved,15,0
 16,Donovan Mitchell,CLE,PG/SG,22,52.2,63.43,1.215,17,1148.3,33.87,58.03,Akari my beloved,16,0
 17,Deni Avdija,POR,PF/SF/SG,21,52.08,62.98,1.209,18,1093.65,32.5,47.49,Tu Small,18,1
@@ -26,7 +26,7 @@ rank,name,team,pos,games,fpPerGame,lockValue,spikeFactor,lockRank,total,minPerGa
 25,LeBron James,PHI,PF/PG/SF,18,47.16,56.91,1.207,29,848.85,32.82,54.47,LeThanos 🧑🏾‍🦲,27,2
 26,Austin Reaves,LAL,PG/SG,17,46.7,58.95,1.262,24,793.95,36.06,41.42,BillVu,24,-2
 27,Davion Mitchell,MIA,PG,21,46.43,55.9,1.204,32,975.05,35.91,44.69,Tu Small,29,2
-28,Darius Acuff Jr.,SAC,PG/SG,22,46.33,58.27,1.258,26,1019.2,36.75,47.73,Bron Killer,25,-3
+28,Darius Acuff Jr.,SAC,PG/SG,22,46.33,58.27,1.258,26,1019.2,36.75,47.73,I scammed people so what?,25,-3
 29,Trae Young,WAS,PG,23,45.38,56.31,1.241,31,1043.85,34.19,49.12,LeThanos 🧑🏾‍🦲,28,-1
 30,Keyonte George,UTA,PG/SG,23,44.27,56.91,1.286,28,1018.25,34.2,46.93,Tu Small,31,1
 31,Pascal Siakam,IND,C/PF,21,44.18,55.26,1.251,33,927.75,31.97,39.71,High School Team,43,12
@@ -38,10 +38,10 @@ rank,name,team,pos,games,fpPerGame,lockValue,spikeFactor,lockRank,total,minPerGa
 37,Jaden McDaniels,MIN,PF/SF,23,43.09,54.34,1.261,38,991,33.62,41.41,High School Team,38,1
 38,James Harden,CLE,PG,21,43.05,55.13,1.281,35,904,33.86,39.65,LeThanos 🧑🏾‍🦲,34,-4
 39,Cameron Boozer,MEM,C/PF,16,43.01,54.24,1.261,39,688.15,30.87,50.24,High School Team,41,2
-40,Ty Jerome,MEM,PG/SG,19,42.95,56.48,1.315,30,816.1,29.16,26.54,Bron Killer,30,-10
-41,Stephon Castle,SAS,PG/SF/SG,23,42.81,55.22,1.29,34,984.7,30.95,53.28,1st SEED DESTROYER,42,1
-42,Domantas Sabonis,SAC,C/PF,21,42.59,53.61,1.259,41,894.3,32.35,38.74,1st SEED DESTROYER,37,-5
-43,Paul George,BOS,PF/SF/SG,19,42.44,54.6,1.287,37,806.3,30.32,34.23,Bron Killer,40,-3
+40,Ty Jerome,MEM,PG/SG,19,42.95,56.48,1.315,30,816.1,29.16,26.54,Jason pls penetrate me,30,-10
+41,Stephon Castle,SAS,PG/SF/SG,23,42.81,55.22,1.29,34,984.7,30.95,53.28,Playoff MVP,42,1
+42,Domantas Sabonis,SAC,C/PF,21,42.59,53.61,1.259,41,894.3,32.35,38.74,Playoff MVP,37,-5
+43,Paul George,BOS,PF/SF/SG,19,42.44,54.6,1.287,37,806.3,30.32,34.23,Jason pls penetrate me,40,-3
 44,Immanuel Quickley,TOR,PG/SG,18,42.27,53.15,1.257,44,760.85,32.42,47.57,Jason pls penetrate me,44,0
 45,Yaxel Lendeborg,GSW,PF/SF,21,42.07,53.33,1.268,43,883.4,32.1,39.23,High School Team,46,1
 46,Walker Kessler,LAL,C,22,41.8,51.62,1.235,49,919.6,31.66,36.98,Tu Small,45,-1
@@ -50,11 +50,11 @@ rank,name,team,pos,games,fpPerGame,lockValue,spikeFactor,lockRank,total,minPerGa
 49,Dyson Daniels,ATL,PG/SF/SG,22,41.4,51.78,1.251,47,910.9,32.41,41.08,Tuyết Phạm,47,-2
 50,Ausar Thompson,DET,PF/SF/SG,21,41.21,52.62,1.277,46,865.5,29.99,44.28,BillVu,55,5
 51,RJ Barrett,TOR,PF/SF/SG,14,40.85,50.86,1.245,53,571.85,34.09,40.35,TooHot2Randle,50,-1
-52,Damian Lillard,POR,PG/SG,18,40.29,49.95,1.24,56,725.15,29.89,44.84,Bron Killer,53,1
-53,Kyshawn George,WAS,SF/SG,23,40.24,49.52,1.231,58,925.45,33.83,43.79,Bron Killer,58,5
+52,Damian Lillard,POR,PG/SG,18,40.29,49.95,1.24,56,725.15,29.89,44.84,I scammed people so what?,53,1
+53,Kyshawn George,WAS,SF/SG,23,40.24,49.52,1.231,58,925.45,33.83,43.79,I scammed people so what?,58,5
 54,Michael Porter Jr.,BKN,PF/SF/SG,20,39.93,50.16,1.256,55,798.7,33.56,42.58,Tu Small,62,8
 55,Caleb Wilson,CHI,PF/SF,10,39.33,51.63,1.313,48,393.3,30.8,35.2,TooHot2Randle,59,4
-56,Amen Thompson,HOU,PG/SF/SG,22,39.27,48.27,1.229,69,863.85,32.76,39.01,Bron Killer,54,-2
+56,Amen Thompson,HOU,PG/SF/SG,22,39.27,48.27,1.229,69,863.85,32.76,39.01,I scammed people so what?,54,-2
 57,Darius Garland,LAC,PG,22,39.27,48.71,1.241,64,863.85,32.31,35.91,Tuyết Phạm,57,0
 58,Cedric Coward,MEM,SF/SG,23,39.16,48.48,1.238,66,900.7,28.93,36.04,LeThanos 🧑🏾‍🦲,51,-7
 59,Donovan Clingan,POR,C,23,39.14,49.49,1.265,59,900.15,27.3,42.64,LeThanos 🧑🏾‍🦲,64,5
@@ -66,33 +66,33 @@ rank,name,team,pos,games,fpPerGame,lockValue,spikeFactor,lockRank,total,minPerGa
 65,Jeremiah Fears,NOP,PG/SG,23,38.25,50.33,1.316,54,879.75,31.4,40.49,Akari my beloved,68,3
 66,Norman Powell,CHI,SF/SG,13,38.15,47.34,1.241,73,495.95,29.48,42.5,High School Team,67,1
 67,Ayo Dosunmu,MIN,PG/SG,24,38.15,51.21,1.343,52,915.5,32.43,37.39,TooHot2Randle,48,-19
-68,Darryn Peterson,UTA,PG/SG,24,38.1,49.32,1.294,61,914.45,31.15,47.38,1st SEED DESTROYER,84,16
+68,Darryn Peterson,UTA,PG/SG,24,38.1,49.32,1.294,61,914.45,31.15,47.38,Playoff MVP,84,16
 69,Anthony Black,ORL,PG/SF/SG,17,37.97,49.93,1.315,57,645.55,31.71,25.3,TooHot2Randle,66,-3
 70,OG Anunoby,NYK,PF/SF,18,37.85,46.42,1.226,77,681.3,34.09,44.84,High School Team,75,5
 71,Desmond Bane,ORL,PG/SF/SG,20,37.38,46.58,1.246,75,747.65,34.44,36.31,BillVu,69,-2
-72,Jarrett Allen,CLE,C,20,37.17,46.55,1.253,76,743.3,28.32,44.66,1st SEED DESTROYER,79,7
+72,Jarrett Allen,CLE,C,20,37.17,46.55,1.253,76,743.3,28.32,44.66,Playoff MVP,79,7
 73,AJ Dybantsa,WAS,PF/SF/SG,19,37.12,46.12,1.242,79,705.3,34.5,42.93,Tuyết Phạm,85,12
 74,Ajay Mitchell,OKC,PG/SF/SG,21,36.79,47.41,1.289,72,772.6,29.3,41.63,Jason pls penetrate me,70,-4
-75,Jalen Smith,CHI,C/PF,18,36.54,47.14,1.29,74,657.65,25.89,39.52,1st SEED DESTROYER,77,2
-76,Brandin Podziemski,GSW,PG/SG,19,36.3,45.15,1.244,82,689.75,32.74,36.89,1st SEED DESTROYER,83,7
+75,Jalen Smith,CHI,C/PF,18,36.54,47.14,1.29,74,657.65,25.89,39.52,Playoff MVP,77,2
+76,Brandin Podziemski,GSW,PG/SG,19,36.3,45.15,1.244,82,689.75,32.74,36.89,Playoff MVP,83,7
 77,Josh Giddey,CHI,PG/SG,20,36.13,49.33,1.365,60,722.6,28.53,44.54,LeThanos 🧑🏾‍🦲,73,-4
 78,Miles Bridges,PHX,PF/SF,22,36.03,46.37,1.287,78,792.7,29.12,30.62,Akari my beloved,74,-4
 79,Jabari Smith Jr.,HOU,C/PF,23,35.79,44.77,1.251,85,823.15,32.55,36.63,BillVu,82,3
 80,Fred VanVleet,HOU,PG,19,35.78,44.18,1.235,88,679.9,29.58,33.42,Akari my beloved,81,1
 81,Andrew Nembhard,IND,PG/SG,18,35.58,43.79,1.231,91,640.35,32.7,30.81,BillVu,76,-5
-82,Dejounte Murray,PHX,PG/SG,9,35.14,47.72,1.358,70,316.3,31.37,25.5,Bron Killer,87,5
+82,Dejounte Murray,PHX,PG/SG,9,35.14,47.72,1.358,70,316.3,31.37,25.5,I scammed people so what?,87,5
 83,Day'Ron Sharpe,BKN,C,21,35.01,45.64,1.304,80,735.2,24.7,44.97,Tuyết Phạm,89,6
 84,Onyeka Okongwu,ATL,C/PF,22,34.87,45.09,1.293,83,767.05,30.9,29.48,Tuyết Phạm,86,2
 85,Naz Reid,CHA,C/PF,20,34.78,44.99,1.294,84,695.55,31.98,36.06,LeThanos 🧑🏾‍🦲,78,-7
-86,Moussa Diabaté,CHA,C/PF,17,34.77,43.63,1.255,92,591.1,30.54,41.62,1st SEED DESTROYER,90,4
-87,Christian Braun,DEN,SF/SG,20,34.5,44.39,1.287,87,689.95,33.47,30.39,1st SEED DESTROYER,72,-15
+86,Moussa Diabaté,CHA,C/PF,17,34.77,43.63,1.255,92,591.1,30.54,41.62,Playoff MVP,90,4
+87,Christian Braun,DEN,SF/SG,20,34.5,44.39,1.287,87,689.95,33.47,30.39,Playoff MVP,72,-15
 88,Brandon Miller,CHA,PF/SF/SG,18,34.43,48.7,1.414,65,619.7,31.55,32.58,Akari my beloved,80,-8
 89,De'Aaron Fox,SAS,PG,21,34.16,45.36,1.328,81,717.45,29.58,31.81,Akari my beloved,98,9
-90,Cam Spencer,MEM,PG/SF/SG,24,33.98,43.29,1.274,94,815.5,24,36.99,Bron Killer,93,3
+90,Cam Spencer,MEM,PG/SF/SG,24,33.98,43.29,1.274,94,815.5,24,36.99,I scammed people so what?,93,3
 91,Wendell Carter Jr.,ORL,C,21,33.9,42.48,1.253,95,711.9,32.27,35.17,Tu Small,91,0
 92,Jrue Holiday,POR,PG/SG,22,33.74,43.5,1.289,93,742.25,28.05,29.95,Jason pls penetrate me,88,-4
 93,Derrick White,BOS,PG/SG,22,33.41,42.14,1.261,98,735.05,29.92,38.07,TooHot2Randle,97,4
-94,Coby White,CHA,PG/SG,13,33.15,44.67,1.348,86,430.95,23.63,49.31,Bron Killer,99,5
+94,Coby White,CHA,PG/SG,13,33.15,44.67,1.348,86,430.95,23.63,49.31,I scammed people so what?,99,5
 95,Ace Bailey,UTA,PF/SF,24,32.91,42.26,1.284,96,789.75,30.79,40.68,Tu Small,109,14
 96,CJ McCollum,ATL,PG/SG,14,32.8,42.26,1.289,97,459.15,26.41,34.35,Free agent,95,-1
 97,Isaiah Joe,DET,SF/SG,12,32.7,43.87,1.342,90,392.35,24.31,47.31,Akari my beloved,100,3
@@ -101,17 +101,17 @@ rank,name,team,pos,games,fpPerGame,lockValue,spikeFactor,lockRank,total,minPerGa
 100,Paul Reed,DET,C/PF,21,32.32,40.86,1.264,107,678.8,25.21,30.24,Jason pls penetrate me,94,-6
 101,Jonathan Kuminga,MIN,PF/SF,23,32.12,39.88,1.242,110,738.65,32,36.58,LeThanos 🧑🏾‍🦲,106,5
 102,Saddiq Bey,NOP,PF/SF,23,32.09,42.06,1.311,99,738.1,30.34,28.31,TooHot2Randle,103,1
-103,Duncan Robinson,DET,SF/SG,15,32.03,41.41,1.293,104,480.4,29.67,19.94,Free agent,92,-11
+103,Duncan Robinson,DET,SF/SG,15,32.03,41.41,1.293,104,480.4,29.67,19.94,Tuyết Phạm,92,-11
 104,Devin Vassell,SAS,PF/SF/SG,22,32.01,41.62,1.3,102,704.2,30.88,35.35,LeThanos 🧑🏾‍🦲,96,-8
 105,Brook Lopez,LAC,C,22,31.3,41.99,1.341,100,688.65,24.29,31.9,Jason pls penetrate me,102,-3
-106,Derik Queen,NOP,C/PF,23,31.26,39.72,1.271,111,718.9,22.01,34.69,Jason pls penetrate me,107,1
+106,Derik Queen,NOP,C/PF,23,31.26,39.72,1.271,111,718.9,22.01,34.69,I scammed people so what?,107,1
 107,Isaiah Hartenstein,OKC,C,23,30.88,39.67,1.285,112,710.2,26.43,26.87,Tuyết Phạm,101,-6
 108,P.J. Washington,DAL,C/PF/SF,20,30.59,41.15,1.345,105,611.8,30.77,29.24,Free agent,112,4
-109,Grayson Allen,CHA,SF/SG,16,30.36,40.93,1.348,106,485.8,27.01,27.44,Free agent,108,-1
+109,Grayson Allen,CHA,SF/SG,16,30.36,40.93,1.348,106,485.8,27.01,27.44,Tuyết Phạm,108,-1
 110,Rui Hachimura,LAC,PF/SF,19,29.96,38.18,1.274,120,569.25,30.09,33.3,Free agent,110,0
 111,Daniel Gafford,DAL,C,22,29.9,40.36,1.35,109,657.75,23.07,34.44,Free agent,132,21
-112,Tre Jones,CHI,PG/SF/SG,21,29.83,38.68,1.297,115,626.35,20.27,39.02,Free agent,113,1
-113,Kel'el Ware,MIL,C/PF,24,29.51,41.73,1.414,101,708.3,21.05,49.25,Bron Killer,127,14
+112,Tre Jones,CHI,PG/SF/SG,21,29.83,38.68,1.297,115,626.35,20.27,39.02,I scammed people so what?,113,1
+113,Kel'el Ware,MIL,C/PF,24,29.51,41.73,1.414,101,708.3,21.05,49.25,Jason pls penetrate me,127,14
 114,Peyton Watson,CLE,PF/SF,19,29.4,37.71,1.283,126,558.55,27.98,32.89,Free agent,129,15
 115,Josh Hart,NYK,SF/SG,18,29.32,38.63,1.318,116,527.75,31.54,41.4,High School Team,124,9
 116,Jaime Jaquez Jr.,MIL,PF/SF/SG,22,29.3,38.4,1.311,119,644.55,27.3,28.55,Free agent,111,-5
@@ -119,7 +119,7 @@ rank,name,team,pos,games,fpPerGame,lockValue,spikeFactor,lockRank,total,minPerGa
 118,Payton Pritchard,BOS,PG/SG,23,29.1,38.13,1.31,121,669.3,28.12,30.64,Tu Small,123,5
 119,Jakob Poeltl,TOR,C,19,29.03,39.1,1.347,113,551.5,25.45,37.65,TooHot2Randle,117,-2
 120,Dillon Brooks,PHX,PF/SF/SG,22,28.8,38.44,1.335,118,633.65,29.45,30.51,TooHot2Randle,136,16
-121,Aday Mara,OKC,C/PF,18,28.73,37.13,1.292,134,517.15,22.47,39.76,Bron Killer,126,5
+121,Aday Mara,OKC,C/PF,18,28.73,37.13,1.292,134,517.15,22.47,39.76,Free agent,126,5
 122,Ryan Rollins,MIL,PG/SG,22,28.72,37.85,1.318,122,631.8,25.6,42.48,High School Team,116,-6
 123,De'Andre Hunter,SAC,PF/SF,20,28.56,40.69,1.425,108,571.2,34.22,26,TooHot2Randle,142,19
 124,Kelly Oubre Jr.,IND,PF/SF,20,28.41,36.84,1.297,136,568.15,25.15,39.06,Akari my beloved,145,21
@@ -134,21 +134,21 @@ rank,name,team,pos,games,fpPerGame,lockValue,spikeFactor,lockRank,total,minPerGa
 133,Collin Murray-Boyles,TOR,C/PF,18,27.74,36.78,1.326,138,499.35,23.87,29.08,Free agent,135,2
 134,Alex Sarr,WAS,C/PF,22,27.7,38.85,1.403,114,609.4,26.1,15.5,Tuyết Phạm,114,-20
 135,Alex Caruso,OKC,PF/SF,17,27.59,36.48,1.322,140,468.95,21.44,35.03,Free agent,137,2
-136,De'Anthony Melton,GSW,PG/SG,21,27.53,37.73,1.371,125,578.1,23.24,35.59,1st SEED DESTROYER,141,5
+136,De'Anthony Melton,GSW,PG/SG,21,27.53,37.73,1.371,125,578.1,23.24,35.59,Playoff MVP,141,5
 137,Kyle Kuzma,MIL,PF/SF,22,27.51,36.02,1.309,143,605.25,27.45,26.87,BillVu,143,6
-138,Collin Gillespie,PHX,PG/SG,22,27.41,37.16,1.356,132,602.95,25.26,30.71,Tuyết Phạm,144,6
+138,Collin Gillespie,PHX,PG/SG,22,27.41,37.16,1.356,132,602.95,25.26,30.71,Free agent,144,6
 139,Derrick Jones Jr.,LAC,PF/SF,21,27.37,36.08,1.318,141,574.75,28.1,36.94,Free agent,160,21
 140,Ivica Zubac,IND,C,17,27.32,36.62,1.34,139,464.45,24.92,26.81,Jason pls penetrate me,125,-15
 141,Brayden Burries,MIL,PG/SG,24,27.31,37.66,1.379,127,655.55,23.29,30.25,Free agent,131,-10
 142,Rudy Gobert,MIN,C,22,27.28,35.11,1.287,153,600.25,29.6,30.13,Free agent,138,-4
 143,Cameron Johnson,DEN,PF/SF/SG,18,27.22,35.19,1.293,151,489.95,28.88,26.66,Free agent,122,-21
 144,Jalen Suggs,ORL,PG,13,27.13,35.95,1.325,144,352.7,28.7,29.49,Akari my beloved,133,-11
-145,Toumani Camara,POR,PF/SF/SG,23,27.03,37.43,1.385,130,621.7,30.98,34,1st SEED DESTROYER,157,12
+145,Toumani Camara,POR,PF/SF/SG,23,27.03,37.43,1.385,130,621.7,30.98,34,Playoff MVP,157,12
 146,Julian Champagnie,SAS,PF/SF/SG,24,26.89,35.07,1.304,154,645.35,27.4,30.91,BillVu,140,-6
 147,Pelle Larsson,MIA,SF/SG,18,26.73,35.25,1.319,150,481.05,27.97,19.02,Free agent,120,-27
-148,Bones Hyland,MIN,PG/SG,24,26.7,37.14,1.391,133,640.75,16.6,40.45,1st SEED DESTROYER,173,25
+148,Bones Hyland,MIN,PG/SG,24,26.7,37.14,1.391,133,640.75,16.6,40.45,Playoff MVP,173,25
 149,Kris Dunn,LAC,PG/SG,22,26.62,35.6,1.337,147,585.65,24.93,20.89,Free agent,119,-30
-150,Jamal Shead,TOR,PG/SG,21,26.58,36.79,1.384,137,558.2,23.43,29.95,Tuyết Phạm,163,13
+150,Jamal Shead,TOR,PG/SG,21,26.58,36.79,1.384,137,558.2,23.43,29.95,Free agent,163,13
 151,Jalen Green,NOP,SF/SG,20,26.47,35.17,1.329,152,529.3,27.3,27.41,Tu Small,151,0
 152,Tari Eason,HOU,SF/SG,23,26.45,34.43,1.302,158,608.3,23.58,25.11,Free agent,155,3
 153,Quentin Grimes,LAL,SF/SG,21,26.25,37.79,1.44,123,551.15,28.13,19.81,Free agent,156,3
@@ -159,7 +159,7 @@ rank,name,team,pos,games,fpPerGame,lockValue,spikeFactor,lockRank,total,minPerGa
 158,John Collins,DET,C/PF,22,25.65,35.87,1.399,145,564.25,25.75,26.49,Free agent,153,-5
 159,Naji Marshall,DAL,PF/SF/SG,19,25.42,32.9,1.294,165,483.05,23.02,19.9,Free agent,139,-20
 160,Quenton Jackson,IND,PG/SG,21,25.33,34.7,1.37,156,531.9,21.05,22.36,Free agent,162,2
-161,Mikel Brown Jr.,BKN,PG/SG,17,25.14,33.29,1.324,162,427.4,24.4,27.81,Free agent,174,13
+161,Mikel Brown Jr.,BKN,PG/SG,17,25.14,33.29,1.324,162,427.4,24.4,27.81,I scammed people so what?,174,13
 162,Precious Achiuwa,SAC,C/PF,19,24.84,34.03,1.37,161,471.95,23.03,25.33,Free agent,154,-8
 163,Mikal Bridges,NYK,PF/SF/SG,23,24.69,32.64,1.322,167,567.8,28.33,36.19,Tu Small,189,26
 164,Keegan Murray,SAC,PF/SF,15,24.64,31.71,1.287,176,369.65,31.43,23.88,Free agent,177,13
@@ -176,7 +176,7 @@ rank,name,team,pos,games,fpPerGame,lockValue,spikeFactor,lockRank,total,minPerGa
 175,Keaton Wagler,LAC,PG/SG,22,23.53,31.53,1.34,177,517.7,21.08,19.23,Free agent,183,8
 176,Aaron Nesmith,IND,SF/SG,19,23.43,30.44,1.299,184,445.1,28.17,25.31,Free agent,176,0
 177,Reed Sheppard,HOU,PG/SG,20,23.32,32.63,1.399,168,466.3,19.76,28.12,BillVu,196,19
-178,Brice Sensabaugh,UTA,PF/SF/SG,24,23.31,32.89,1.411,166,559.35,20.27,32.27,Jason pls penetrate me,199,21
+178,Brice Sensabaugh,UTA,PF/SF/SG,24,23.31,32.89,1.411,166,559.35,20.27,32.27,Free agent,199,21
 179,Draymond Green,GSW,C/PF,18,23.14,29.5,1.275,195,416.5,25.62,19.87,Free agent,182,3
 180,Landry Shamet,NYK,SF/SG,23,22.97,30.53,1.329,182,528.25,27.96,26.38,Free agent,188,8
 181,Jordan Goodwin,PHX,SF/SG,18,22.97,30.25,1.317,189,413.4,20.51,16.55,Free agent,158,-23
@@ -378,14 +378,14 @@ rank,name,team,pos,games,fpPerGame,lockValue,spikeFactor,lockRank,total,minPerGa
 377,Alex Karaban,SAC,PF/SF,9,2.18,3.96,1.812,377,19.65,9.53,1.65,Free agent,382,5
 378,Cody Williams,MIN,SF/SG,13,0.9,2.07,2.306,378,11.65,5.4,1.87,Free agent,384,6
 ,Anthony Edwards,MIN,PG/SG,4,61.53,80.21,1.304,,246.1,33.68,61.53,Tuyết Phạm,,
-,Paolo Banchero,ORL,PF,2,56.22,72.67,1.292,,112.45,33.8,56.22,Bron Killer,,
+,Paolo Banchero,ORL,PF,2,56.22,72.67,1.292,,112.45,33.8,56.22,I scammed people so what?,,
 ,Tyrese Haliburton,IND,PG/SG,5,52.67,65.25,1.239,,263.35,29.54,52.67,Akari my beloved,,
 ,Kawhi Leonard,TOR,PF/SF/SG,2,46.53,59.47,1.278,,93.05,25.8,46.53,Jason pls penetrate me,,
 ,Brandon Ingram,LAC,PF/SF/SG,6,40.3,52.9,1.313,,241.8,31.07,42.52,High School Team,,
 ,Chet Holmgren,OKC,C/PF,3,39.35,49.96,1.27,,118.05,29.97,39.35,BillVu,,
 ,Lauri Markkanen,UTA,PF/SF,8,36.68,46.2,1.26,,293.45,30.85,34.91,Akari my beloved,,
-,Jalen Duren,DET,C,2,35.78,46.05,1.287,,71.55,19.05,35.78,Bron Killer,,
-,Ja Morant,POR,PG/SG,8,35.42,45.31,1.279,,283.4,27.43,31.86,1st SEED DESTROYER,,
+,Jalen Duren,DET,C,2,35.78,46.05,1.287,,71.55,19.05,35.78,I scammed people so what?,,
+,Ja Morant,POR,PG/SG,8,35.42,45.31,1.279,,283.4,27.43,31.86,Playoff MVP,,
 ,Jusuf Nurkić,UTA,C,5,33.78,43.36,1.284,,168.9,20.14,33.78,Tuyết Phạm,,
 ,Jaren Jackson Jr.,UTA,C/PF,4,32.03,42.06,1.313,,128.1,26.08,32.03,Akari my beloved,,
 ,Jalen Williams,OKC,PF/SF/SG,3,31.28,39.04,1.248,,93.85,31.6,31.28,Free agent,,
