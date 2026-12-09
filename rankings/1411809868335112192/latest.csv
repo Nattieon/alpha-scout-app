@@ -105,7 +105,7 @@ rank,name,team,pos,games,fpPerGame,lockValue,spikeFactor,lockRank,total,minPerGa
 104,Saddiq Bey,NOP,PF/SF,24,31.44,41.46,1.319,102,754.65,30.21,23.58,TooHot2Randle,101,-3
 105,Brook Lopez,LAC,C,22,31.3,41.99,1.341,100,688.65,24.29,31.9,Free agent,102,-3
 106,Grayson Allen,CHA,SF/SG,17,30.94,41.38,1.337,104,526,27.46,28.95,Tuyết Phạm,111,5
-107,Isaiah Hartenstein,OKC,C,23,30.88,39.67,1.285,112,710.2,26.43,26.87,Tuyết Phạm,108,1
+107,Isaiah Hartenstein,OKC,C/PF,23,30.88,39.67,1.285,112,710.2,26.43,26.87,Tuyết Phạm,108,1
 108,Derik Queen,NOP,C/PF,24,30.78,39.24,1.275,113,738.65,21.73,33.97,I scammed people so what?,107,-1
 109,P.J. Washington,DAL,C/PF/SF,20,30.59,41.15,1.345,105,611.8,30.77,29.24,Free agent,110,1
 110,Tre Jones,CHI,PG/SF/SG,22,30.17,38.89,1.289,114,663.65,20.42,37.22,I scammed people so what?,112,2
@@ -115,7 +115,7 @@ rank,name,team,pos,games,fpPerGame,lockValue,spikeFactor,lockRank,total,minPerGa
 114,Kel'el Ware,MIL,C/PF,24,29.51,41.73,1.414,101,708.3,21.05,49.25,Jason pls penetrate me,113,-1
 115,Payton Pritchard,BOS,PG/SG,24,29.42,38.35,1.303,120,706.15,28.32,33.85,Tu Small,120,5
 116,Peyton Watson,CLE,PF/SF,19,29.4,37.71,1.283,126,558.55,27.98,32.89,Free agent,129,13
-117,Josh Hart,NYK,SF/SG,18,29.32,38.63,1.318,116,527.75,31.54,41.4,High School Team,117,0
+117,Josh Hart,NYK,PF/SF/SG,18,29.32,38.63,1.318,116,527.75,31.54,41.4,High School Team,117,0
 118,Jaime Jaquez Jr.,MIL,PF/SF/SG,22,29.3,38.4,1.311,119,644.55,27.3,28.55,Free agent,116,-2
 119,Jaxson Hayes,UTA,C/PF,20,29.15,37.77,1.296,125,583,23.81,32.74,LeThanos 🧑🏾‍🦲,150,31
 120,Dillon Brooks,PHX,PF/SF/SG,22,28.8,38.44,1.335,118,633.65,29.45,30.51,TooHot2Randle,125,5
@@ -151,7 +151,7 @@ rank,name,team,pos,games,fpPerGame,lockValue,spikeFactor,lockRank,total,minPerGa
 150,Tari Eason,HOU,SF/SG,23,26.45,34.43,1.302,157,608.3,23.58,25.11,Free agent,145,-5
 151,Jamal Shead,TOR,PG/SG,22,26.43,36.44,1.379,139,581.5,23.55,28.47,Free agent,151,0
 152,Julian Champagnie,SAS,PF/SF/SG,25,26.39,34.59,1.31,156,659.85,27.58,28.09,BillVu,152,0
-153,Quentin Grimes,LAL,SF/SG,21,26.25,37.78,1.44,124,551.15,28.13,19.81,Free agent,155,2
+153,Quentin Grimes,LAL,SF/SG,21,26.25,37.78,1.44,124,551.15,28.13,19.81,Akari my beloved,155,2
 154,Aaron Gordon,DEN,C/PF,20,26.11,34.6,1.325,155,522.25,28.91,20.59,Free agent,159,5
 155,Meleek Thomas,CLE,PG/SF/SG,19,26.03,32.09,1.232,171,494.65,22.88,23.66,Free agent,148,-7
 156,Jared McCain,OKC,PG/SG,23,25.98,35.45,1.364,149,597.55,28.1,24.86,Free agent,163,7
@@ -208,7 +208,7 @@ rank,name,team,pos,games,fpPerGame,lockValue,spikeFactor,lockRank,total,minPerGa
 207,Yves Missi,NOP,C,12,20.58,29.74,1.445,194,247,21.2,11.11,Free agent,194,-13
 208,Sidy Cissoko,POR,C/PF/SG,23,20.42,29.04,1.422,199,469.65,25.54,16.55,Free agent,197,-11
 209,Kasparas Jakučionis,MIL,PG/SG,19,20.38,30.2,1.482,187,387.15,16.81,13.04,Free agent,209,0
-210,Kingston Flemings,ATL,PG/SG,19,20.32,28.62,1.408,201,386.15,23.25,18.92,Akari my beloved,211,1
+210,Kingston Flemings,ATL,PG/SG,19,20.32,28.62,1.408,201,386.15,23.25,18.92,Free agent,211,1
 211,DeMar DeRozan,DEN,PF/SF/SG,19,20.25,27.73,1.369,208,384.8,21.84,21.65,Free agent,224,13
 212,Bilal Coulibaly,WAS,PF/SF,22,19.76,26.25,1.328,224,434.65,24.59,14.75,Free agent,210,-2
 213,Bobby Portis Jr.,MIA,C/PF,22,19.73,26.14,1.325,225,434.15,18.89,20.22,Free agent,216,3
