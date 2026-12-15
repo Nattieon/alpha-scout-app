@@ -106,7 +106,7 @@ rank,name,team,pos,games,fpPerGame,lockValue,spikeFactor,lockRank,total,minPerGa
 105,Dejounte Murray,PHX,PG/SG,12,31.42,43.58,1.387,92,377.05,28.12,18.93,The better cousin,85,-20
 106,Jonathan Kuminga,MIN,PF/SF,26,31.28,39.57,1.265,119,813.4,31.89,29.64,LeThanos 🧑🏾‍🦲,103,-3
 107,P.J. Washington,DAL,C/PF/SF,22,31.09,41.2,1.325,103,684.05,30.47,34.26,Free agent,111,4
-108,Duncan Robinson,DET,SF/SG,18,31.03,40.05,1.291,115,558.6,29.91,24.38,Playoff MVP,105,-3
+108,Duncan Robinson,DET,SF/SG,18,31.03,40.05,1.291,115,558.6,29.91,24.38,Free agent,105,-3
 109,Isaiah Hartenstein,OKC,C/PF,24,31.02,39.62,1.277,118,744.4,26.54,24.8,Free agent,109,0
 110,Saddiq Bey,NOP,PF/SF,27,30.51,40.5,1.327,110,823.85,29.49,26.9,TooHot2Randle,106,-4
 111,Rui Hachimura,LAC,PF/SF,21,30.48,38.31,1.257,128,640.05,30.25,33.21,Free agent,114,3
@@ -136,7 +136,7 @@ rank,name,team,pos,games,fpPerGame,lockValue,spikeFactor,lockRank,total,minPerGa
 135,Toumani Camara,POR,PF/SF/SG,25,28.08,38.41,1.368,127,701.95,31.26,36.89,Playoff MVP,148,13
 136,Myles Turner,MIL,C,19,28.03,37.45,1.336,137,532.55,26.21,33.26,Free agent,129,-7
 137,Nolan Traore,BKN,PG,14,27.88,38.58,1.384,125,390.25,22.29,23.25,Free agent,131,-6
-138,Aaron Wiggins,ATL,PF/SF/SG,25,27.87,34.88,1.252,157,696.75,26.25,28.61,The better cousin,130,-8
+138,Aaron Wiggins,ATL,PF/SF/SG,25,27.87,34.88,1.252,157,696.75,26.25,28.61,Free agent,130,-8
 139,Cameron Johnson,DEN,PF/SF/SG,20,27.87,36.67,1.316,141,557.3,28.18,29.07,Free agent,146,7
 140,Collin Gillespie,PHX,PG/SG,25,27.82,38.22,1.374,131,695.4,25.63,34.69,Free agent,140,0
 141,Collin Murray-Boyles,TOR,C/PF,20,27.79,36.44,1.311,142,555.8,23.45,35.41,Free agent,138,-3
@@ -152,13 +152,13 @@ rank,name,team,pos,games,fpPerGame,lockValue,spikeFactor,lockRank,total,minPerGa
 151,Alex Caruso,OKC,PF/SF,19,27.05,35.78,1.323,147,513.9,22.24,29.01,Free agent,137,-14
 152,Kyle Kuzma,MIL,PF/SF,23,27.03,35.53,1.315,151,621.65,27.4,26.12,BillVu,139,-13
 153,Jalen Green,NOP,SF/SG,24,26.87,35.61,1.325,149,644.9,27.55,28.31,Jason Tatum,149,-4
-154,John Collins,DET,C/PF,25,26.79,37.89,1.414,133,669.75,25.62,28.5,LeThanos 🧑🏾‍🦲,159,5
+154,John Collins,DET,C/PF,25,26.79,37.89,1.414,133,669.75,25.62,28.5,Free agent,159,5
 155,Jared McCain,OKC,PG/SG,25,26.68,35.88,1.345,146,666.95,28.4,35.13,Free agent,158,3
 156,Jordan Poole,BKN,PG/SG,21,26.18,35.35,1.35,155,549.85,21.3,17.3,Free agent,132,-24
-157,Aaron Nesmith,IND,SF/SG,22,26.11,34.29,1.313,160,574.35,28.77,35.33,Free agent,171,14
+157,Aaron Nesmith,IND,SF/SG,22,26.11,34.29,1.313,160,574.35,28.77,35.33,The better cousin,171,14
 158,Keegan Murray,SAC,PF/SF,16,25.67,33.13,1.29,169,410.75,31.82,26.33,Free agent,167,9
 159,Aaron Gordon,DEN,C/PF,22,25.64,33.91,1.322,163,564.15,28.27,21.63,Free agent,156,-3
-160,Meleek Thomas,CLE,PG/SF/SG,20,25.54,31.62,1.238,180,510.85,22.79,21.4,Free agent,157,-3
+160,Meleek Thomas,CLE,PG/SF/SG,20,25.54,31.62,1.238,180,510.85,22.79,21.4,Playoff MVP,157,-3
 161,Quenton Jackson,IND,PG/SG,21,25.33,34.69,1.37,158,531.9,21.05,22.36,Free agent,163,2
 162,Ja'Kobe Walter,TOR,SF/SG,25,25.31,34.25,1.353,161,632.8,31.22,19.25,Free agent,160,-2
 163,Julian Champagnie,SAS,PF/SF/SG,27,25.18,33.53,1.332,165,679.8,27.74,15.99,BillVu,154,-9
@@ -402,7 +402,7 @@ rank,name,team,pos,games,fpPerGame,lockValue,spikeFactor,lockRank,total,minPerGa
 ,Cason Wallace,OKC,PG/SF/SG,3,19.83,25.66,1.294,,59.5,16.3,19.83,Free agent,,
 ,Cam Thomas,UTA,PG/SG,6,19,24.39,1.284,,114,14.73,20.49,Free agent,,
 ,DeAndre Jordan,NOP,C,6,18.28,23.47,1.284,,109.65,16.25,15.74,Free agent,,
-,Tobias Harris,SAS,PF,1,17.25,21.8,1.264,,17.25,15.5,17.25,Free agent,,
+,Tobias Harris,SAS,PF,1,17.25,21.8,1.264,,17.25,15.5,17.25,LeThanos 🧑🏾‍🦲,,
 ,Jaylin Sellers,CHI,PG/SG,8,15.42,23.45,1.521,,123.35,12.05,22.91,Free agent,,
 ,Norchad Omier,CLE,PF/SF,9,15.07,20.76,1.378,,135.6,13.13,13.42,Free agent,,
 ,Scotty Pippen Jr.,MEM,PG,8,14.95,19.88,1.33,,119.6,15.36,11.98,Free agent,,
