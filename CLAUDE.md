@@ -23,7 +23,8 @@ Read this first. It carries the decisions and context from earlier sessions so a
 ## Lab experiment being watched (report when he asks)
 - Lab rule "keep a big game": lock any score ≥ the player's 80th-percentile game (`BIG_GAME = 0.8`, `bigAt`), and tonight's bar is capped at `bigAt`.
 - Backtest: `node scripts/backtest.mjs <jsDir> <dataDir>` (experimental branch). It replays every finished week, **all rosters**, using the **real nightly lineups** (mid-week lineup moves matter). Evaluations must always cover every week and every roster, never just his team.
-- Result so far (weeks 1-4, 799 decisions): main 39,159 vs lab 39,221 (+62). Passing on a top-20% game was right 7 of 20 times.
+- Result so far (weeks 1-8, 1,517 decisions, run Dec 16): main 74,017 vs lab 74,063 (+46, noise about ±257, so a wash). Main passing on a top-20% game: 44 times, right 16, net -146.
+- Also tested Dec 16, rejected: "lock any game above his season average" = 72,372 (-1,645 ± 727 vs main). Same as main with 1 game left; loses with 2-3 games left because it locks barely-above-average games too early. Fixed thresholds of 1.1x-1.4x average were worse too (best 1.1x: 72,812). Never locking: 58,481; always locking tonight: 61,828.
 - When asked: report calls the rule changed this week and how they turned out, rerun the backtest including the newest finished week, and recommend promote / tweak / drop.
 
 ## Rankings (js/rankings.js)
