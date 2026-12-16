@@ -126,8 +126,8 @@ rank,name,team,pos,games,fpPerGame,lockValue,spikeFactor,lockRank,total,minPerGa
 125,Rudy Gobert,MIN,C,25,28.72,36.67,1.277,139,718.05,30.35,34.06,Tuyết Phạm,144,19
 126,Kelly Oubre Jr.,IND,PF/SF,23,28.72,36.66,1.276,140,660.6,26,34.74,Free agent,127,1
 127,Bones Hyland,MIN,PG/SG,27,28.71,39.81,1.387,117,775.1,17.86,47.34,Playoff MVP,150,23
-128,Brayden Burries,MIL,PG/SG,27,28.63,38.85,1.357,124,772.95,23.5,32.52,Free agent,143,15
-129,Josh Hart,NYK,PF/SF/SG,21,28.5,37.57,1.318,135,598.6,31.16,29.58,High School Team,119,-10
+128,Brayden Burries,MIL,PG/SG,27,28.63,38.85,1.357,124,772.95,23.5,32.52,High School Team,143,15
+129,Josh Hart,NYK,PF/SF/SG,21,28.5,37.57,1.318,135,598.6,31.16,29.58,Free agent,119,-10
 130,Alex Sarr,WAS,C/PF,25,28.4,39.16,1.379,122,710.05,26.42,25.44,Tuyết Phạm,134,4
 131,Ryan Rollins,MIL,PG/SG,25,28.32,38.11,1.346,131,708,25.26,26.68,High School Team,124,-7
 132,Mikel Brown Jr.,BKN,PG/SG,21,28.24,37.53,1.329,136,593.1,25.61,43.16,The better cousin,161,29
@@ -253,7 +253,7 @@ rank,name,team,pos,games,fpPerGame,lockValue,spikeFactor,lockRank,total,minPerGa
 252,Herbert Jones,NOP,SF/SG,25,16.4,22.22,1.355,265,410,24.88,13.37,Free agent,245,-7
 253,Mike Conley,BOS,PG,11,16.35,22.87,1.399,256,179.8,10.33,14.62,Free agent,250,-3
 254,Grant Williams,CHA,PF,11,16.25,21.2,1.305,275,178.75,20.79,16.09,Free agent,253,-1
-255,Christian Anderson Jr.,CHA,PG/SG,23,16.17,24.92,1.541,239,371.85,15.73,14.98,Free agent,256,1
+255,Christian Anderson,CHA,PG/SG,23,16.17,24.92,1.541,239,371.85,15.73,14.98,Free agent,256,1
 256,Patrick Williams,CHI,PF,18,16.15,22.35,1.384,264,290.75,19.47,12.67,Free agent,248,-8
 257,Trevon Brazile,DEN,PF/SF,24,16.06,22.51,1.402,262,385.4,17.5,19.14,Free agent,267,10
 258,Kris Murray,MEM,PF/SF/SG,23,16.04,24.68,1.538,242,369,18.49,21.08,Free agent,268,10
