@@ -15,7 +15,7 @@ rank,name,team,pos,games,fpPerGame,lockValue,spikeFactor,lockRank,total,minPerGa
 14,Franz Wagner,ORL,PF/SF,23,54.88,67.89,1.237,14,1262.25,35.6,56.19,LeThanos 🧑🏾‍🦲,14,0
 15,Karl-Anthony Towns,NYK,C/PF,24,54.17,65.34,1.206,15,1300.15,32.6,53.55,Akari my beloved,15,0
 16,Deni Avdija,POR,PF/SF/SG,23,52.6,63.73,1.212,16,1209.8,32.6,57.28,Jason Tatum,17,1
-17,Donovan Mitchell,CLE,PG/SG,24,52.16,63.28,1.213,17,1251.95,33.81,51.61,Akari my beloved,16,-1
+17,Donovan Mitchell,CLE,PG/SF/SG,24,52.16,63.28,1.213,17,1251.95,33.81,51.61,Akari my beloved,16,-1
 18,Tyrese Maxey,PHI,PG/SG,26,51.05,63.18,1.238,18,1327.25,35.13,49.03,LeThanos 🧑🏾‍🦲,18,0
 19,Zion Williamson,NOP,PF/SF,24,50.42,59.87,1.187,22,1210.1,33.41,56.5,Tuyết Phạm,19,0
 20,Bam Adebayo,MIA,C/PF,25,48.82,61.77,1.265,19,1220.6,33.13,49.78,BillVu,21,1
@@ -217,7 +217,7 @@ rank,name,team,pos,games,fpPerGame,lockValue,spikeFactor,lockRank,total,minPerGa
 216,Gui Santos,GSW,PF/SF,22,19.85,28.1,1.415,209,436.75,19.8,26.33,Free agent,217,1
 217,Bennett Stirtz,OKC,PG/SG,25,19.7,27.83,1.413,214,492.45,19.61,23.52,Free agent,225,8
 218,Isaac Okoro,CHI,SF/SG,25,19.61,26.79,1.366,219,490.2,25.06,22.85,Free agent,230,12
-219,Baylor Scheierman,BOS,PF/SF,27,19.31,29.1,1.507,202,521.3,19.64,32.37,Free agent,254,35
+219,Baylor Scheierman,BOS,PF/SF/SG,27,19.31,29.1,1.507,202,521.3,19.64,32.37,Free agent,254,35
 220,Bobby Portis Jr.,MIA,C/PF,25,19.12,25.43,1.33,233,478.1,18.66,18.07,Free agent,215,-5
 221,Dean Wade,PHI,PF/SF,15,19.02,27.17,1.428,216,285.35,26.64,21.47,Free agent,220,-1
 222,Sam Hauser,BOS,PF/SF,27,18.86,25.24,1.338,237,509.15,20.72,19.67,Free agent,232,10
