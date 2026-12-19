@@ -18,7 +18,7 @@ rank,name,team,pos,games,fpPerGame,lockValue,spikeFactor,lockRank,total,minPerGa
 17,Donovan Mitchell,CLE,PG/SF/SG,27,51.78,62.54,1.208,19,1398.05,33.96,49.95,Akari my beloved,17,0
 18,Tyrese Maxey,PHI,PG/SG,27,51.32,63.23,1.232,17,1385.65,35.07,44.97,LeThanos 🧑🏾‍🦲,18,0
 19,Austin Reaves,LAL,PG/SG,21,50.95,63.74,1.251,16,1069.9,36.26,67.23,BillVu,22,3
-20,Zion Williamson,NOP,PF/SF,26,49.74,59.06,1.187,24,1293.25,33.61,50.06,Tuyết Phạm,19,-1
+20,Zion Williamson,NOP,PF/SF,26,49.74,59.06,1.187,24,1293.25,33.61,50.06,Jason Tatum,19,-1
 21,Bam Adebayo,MIA,C/PF,27,48.94,61.44,1.255,20,1321.4,33.41,49.91,BillVu,20,-1
 22,Devin Booker,PHX,PG/SG,27,48.7,60.39,1.24,22,1314.95,35.09,50.81,Jason Tatum,24,2
 23,Joel Embiid,PHI,C,21,48.35,60.75,1.256,21,1015.4,31.86,53.07,Jason Tatum,23,0
@@ -33,7 +33,7 @@ rank,name,team,pos,games,fpPerGame,lockValue,spikeFactor,lockRank,total,minPerGa
 32,Davion Mitchell,MIA,PG/SG,26,44.13,53.53,1.213,39,1147.4,35.44,34.47,Jason Tatum,32,0
 33,Stephon Castle,SAS,PG/SF/SG,29,43.79,55.54,1.269,31,1269.8,31.67,47.36,Playoff MVP,41,8
 34,Jaden McDaniels,MIN,PF/SF,28,43.31,54.38,1.256,35,1212.55,34.26,44.31,High School Team,42,8
-35,Keyonte George,UTA,PG/SG,28,43.03,56,1.302,30,1204.75,33.81,37.3,Jason Tatum,30,-5
+35,Keyonte George,UTA,PG/SG,28,43.03,56,1.302,30,1204.75,33.81,37.3,Tuyết Phạm,30,-5
 36,Pascal Siakam,IND,C/PF/SF,26,43.01,53.47,1.243,40,1118.25,31.36,38.1,High School Team,33,-3
 37,Cameron Boozer,MEM,C/PF,16,43.01,54.25,1.261,36,688.15,30.87,50.24,High School Team,39,2
 38,Ty Jerome,MEM,PG/SG,19,42.95,56.49,1.315,29,816.1,29.16,26.54,HA pls penetrate urself,40,2
@@ -105,7 +105,7 @@ rank,name,team,pos,games,fpPerGame,lockValue,spikeFactor,lockRank,total,minPerGa
 104,Ace Bailey,UTA,PF/SF/SG,29,32.09,41.29,1.287,104,930.55,30.54,28.16,LeThanos 🧑🏾‍🦲,104,0
 105,Isaiah Joe,DET,SF/SG,16,32.06,43.07,1.343,96,513,26.24,32.11,Akari my beloved,95,-10
 106,Devin Vassell,SAS,PF/SF/SG,28,31.86,41.34,1.297,103,892.2,31.5,26.87,LeThanos 🧑🏾‍🦲,100,-6
-107,Jonathan Kuminga,MIN,PF/SF,28,31.3,39.33,1.257,125,876.35,32.16,27.54,Jason Tatum,102,-5
+107,Jonathan Kuminga,MIN,PF/SF,28,31.3,39.33,1.257,125,876.35,32.16,27.54,Tuyết Phạm,102,-5
 108,P.J. Washington,DAL,C/PF/SF,22,31.09,41.21,1.325,106,684.05,30.47,34.26,Free agent,111,3
 109,Isaiah Hartenstein,OKC,C/PF,25,31.07,39.5,1.271,122,776.8,26.66,27.87,Free agent,108,-1
 110,Grayson Allen,CHA,SF/SG,22,31.07,41.23,1.327,105,683.5,28.19,31.5,Free agent,113,3
@@ -220,7 +220,7 @@ rank,name,team,pos,games,fpPerGame,lockValue,spikeFactor,lockRank,total,minPerGa
 219,Baylor Scheierman,BOS,PF/SF/SG,28,19.75,29.61,1.499,197,553,20,35.72,Free agent,249,30
 220,Collin Sexton,LAL,PG/SG,26,19.67,26.15,1.329,230,511.35,17.38,17.68,Free agent,214,-6
 221,Bennett Stirtz,OKC,PG/SG,27,19.46,27.36,1.406,215,525.35,20.01,22.02,Free agent,216,-5
-222,Goga Bitadze,ORL,C,24,19.35,26.55,1.373,224,464.3,18.73,29.64,Tuyết Phạm,245,23
+222,Goga Bitadze,ORL,C,24,19.35,26.55,1.373,224,464.3,18.73,29.64,Jason Tatum,245,23
 223,Sam Hauser,BOS,PF/SF,29,19.14,25.41,1.328,241,555,21.3,25.4,Free agent,243,20
 224,Dean Wade,PHI,PF/SF,16,19.12,27.05,1.414,221,306,26.42,22.42,Free agent,220,-4
 225,Max Strus,LAC,PF/SF,20,19.1,25.62,1.342,238,381.9,24.2,12.79,Free agent,210,-15
