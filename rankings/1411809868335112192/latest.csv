@@ -93,7 +93,7 @@ rank,name,team,pos,games,fpPerGame,lockValue,spikeFactor,lockRank,total,minPerGa
 92,Naz Reid,CHA,C/PF,26,33.64,43.91,1.305,88,874.7,32.67,25.09,LeThanos 🧑🏾‍🦲,82,-10
 93,Lauri Markkanen,UTA,PF/SF,13,33.52,42.46,1.267,98,435.7,29.8,28.45,Akari my beloved,83,-10
 94,Daniss Jenkins,DET,PG/SG,27,33.21,43.85,1.32,89,896.7,31.64,36.49,Akari my beloved,98,4
-95,De'Aaron Fox,SAS,PG,23,33.12,44.22,1.335,85,761.85,29.27,36.47,Akari my beloved,97,2
+95,De'Aaron Fox,SAS,PG,23,33.12,44.22,1.335,85,761.85,29.27,36.47,Free agent,97,2
 96,Jalen Smith,CHI,C/PF,24,33.09,43.68,1.32,92,794.15,25.55,26.66,Playoff MVP,87,-9
 97,Christian Braun,DEN,SF/SG,24,32.82,42.41,1.292,99,787.75,33.07,23.53,Playoff MVP,90,-7
 98,CJ McCollum,ATL,PG/SG,14,32.8,42.27,1.289,100,459.15,26.41,34.35,Free agent,99,1
@@ -108,7 +108,7 @@ rank,name,team,pos,games,fpPerGame,lockValue,spikeFactor,lockRank,total,minPerGa
 107,Jonathan Kuminga,MIN,PF/SF,28,31.3,39.33,1.257,125,876.35,32.16,27.54,Tuyết Phạm,102,-5
 108,P.J. Washington,DAL,C/PF/SF,22,31.09,41.21,1.325,106,684.05,30.47,34.26,Free agent,111,3
 109,Isaiah Hartenstein,OKC,C/PF,25,31.07,39.5,1.271,122,776.8,26.66,27.87,Free agent,108,-1
-110,Grayson Allen,CHA,SF/SG,22,31.07,41.23,1.327,105,683.5,28.19,31.5,Free agent,113,3
+110,Grayson Allen,CHA,SF/SG,22,31.07,41.23,1.327,105,683.5,28.19,31.5,Akari my beloved,113,3
 111,Saddiq Bey,NOP,PF/SF,29,30.86,40.71,1.32,112,894.8,29.1,28.03,Free agent,105,-6
 112,Derik Queen,NOP,C/PF,29,30.79,39.3,1.277,126,892.8,21.81,30.83,Free agent,109,-3
 113,Aday Mara,OKC,C/PF,22,30.65,40.92,1.335,108,674.4,23.6,38.04,The better cousin,123,10
@@ -156,8 +156,8 @@ rank,name,team,pos,games,fpPerGame,lockValue,spikeFactor,lockRank,total,minPerGa
 155,Derrick Jones Jr.,DEN,PF/SF,24,26.69,35.1,1.315,155,640.55,27.82,30.94,Free agent,147,-8
 156,Aaron Nesmith,IND,SF/SG,24,26.4,34.7,1.314,161,633.55,28.7,37.69,Free agent,173,17
 157,Alex Caruso,OKC,PF/SF,20,26.33,35.14,1.334,154,526.65,21.51,23.02,Free agent,149,-8
-158,Tristan da Silva,ORL,PF/SF,24,26.2,34.92,1.333,158,628.7,29.82,18.99,Free agent,141,-17
-159,Ja'Kobe Walter,TOR,SF/SG,27,26.01,34.88,1.341,159,702.3,31.35,27.89,Tuyết Phạm,166,7
+158,Tristan da Silva,ORL,PF/SF,24,26.2,34.92,1.333,158,628.7,29.82,18.99,Tuyết Phạm,141,-17
+159,Ja'Kobe Walter,TOR,SF/SG,27,26.01,34.88,1.341,159,702.3,31.35,27.89,Free agent,166,7
 160,Precious Achiuwa,SAC,C/PF,23,25.98,35.93,1.383,151,597.6,23.33,29.8,Free agent,168,8
 161,Aaron Gordon,LAC,C/PF,23,25.87,33.99,1.314,167,595.05,28.23,23.32,Free agent,161,0
 162,Naji Marshall,DAL,PF/SF/SG,23,25.68,33.58,1.308,169,590.55,23.03,21.53,Free agent,163,1
@@ -251,7 +251,7 @@ rank,name,team,pos,games,fpPerGame,lockValue,spikeFactor,lockRank,total,minPerGa
 250,Anfernee Simons,PHI,PG/SG,28,16.9,25.54,1.512,239,473.2,21.81,7.88,Free agent,234,-16
 251,Morez Johnson Jr.,DAL,C/PF,25,16.9,23.83,1.41,257,422.5,18.05,16.71,Free agent,252,1
 252,Kentavious Caldwell-Pope,PHI,PG/SG,28,16.79,23.92,1.425,255,470.05,23.95,11.04,Free agent,241,-11
-253,Santi Aldama,DAL,PF/SF,17,16.76,23.98,1.431,254,284.85,16,26.79,Free agent,277,24
+253,Santi Aldama,DAL,PF/SF,17,16.76,23.98,1.431,254,284.85,16,26.79,Tuyết Phạm,277,24
 254,Trevon Brazile,DEN,PF/SF,25,16.7,23.5,1.407,258,417.45,18.01,22.79,Free agent,254,0
 255,Patrick Williams,CHI,PF,20,16.68,23.16,1.388,260,333.7,19.85,16.82,Free agent,255,0
 256,Ousmane Dieng,MIL,PF/SF/SG,19,16.6,26.22,1.58,228,315.35,16.85,16.69,Free agent,261,5
