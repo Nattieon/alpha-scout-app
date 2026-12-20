@@ -62,7 +62,7 @@ rank,name,team,pos,games,fpPerGame,lockValue,spikeFactor,lockRank,total,minPerGa
 61,RJ Barrett,TOR,PF/SF/SG,18,38.73,48.32,1.248,62,697.1,33.37,33.86,TooHot2Randle,56,-5
 62,Ja Morant,POR,PG/SG,13,38.68,49.67,1.284,57,502.85,30.78,43.89,Playoff MVP,92,30
 63,Desmond Bane,ORL,PG/SF/SG,26,37.76,46.14,1.222,77,981.85,34.27,40.89,BillVu,68,5
-64,VJ Edgecombe,PHI,PG/SG,27,37.66,47.25,1.255,71,1016.75,34.29,31.88,BillVu,64,0
+64,VJ Edgecombe,PHI,PG/SF/SG,27,37.66,47.25,1.255,71,1016.75,34.29,31.88,BillVu,64,0
 65,Trey Murphy III,BKN,SF/SG,19,37.58,46.98,1.25,73,713.95,33.1,34.47,HA pls penetrate urself,66,1
 66,Donovan Clingan,POR,C,28,37.42,47.6,1.272,67,1047.9,27.66,29.55,LeThanos 🧑🏾‍🦲,65,-1
 67,Brandin Podziemski,GSW,PG/SG,25,37.25,47.72,1.281,66,931.2,33.08,42.96,Playoff MVP,67,0
@@ -87,10 +87,10 @@ rank,name,team,pos,games,fpPerGame,lockValue,spikeFactor,lockRank,total,minPerGa
 86,Naz Reid,CHA,C/PF,27,34.69,45.48,1.311,79,936.65,33.06,30.6,LeThanos 🧑🏾‍🦲,80,-6
 87,Moussa Diabaté,CHA,C/PF,24,34.46,43.08,1.25,93,827.15,29.99,29.03,Playoff MVP,77,-10
 88,Andrew Nembhard,IND,PG/SG,23,33.92,41.97,1.238,98,780.05,32.52,27.94,BillVu,88,0
-89,Jrue Holiday,POR,PG/SG,23,33.53,43.17,1.287,92,771.25,28.3,30.33,HA pls penetrate urself,93,4
+89,Jrue Holiday,POR,PG/SF/SG,23,33.53,43.17,1.287,92,771.25,28.3,30.33,HA pls penetrate urself,93,4
 90,Lauri Markkanen,UTA,PF/SF,13,33.52,42.46,1.267,95,435.7,29.8,28.45,Akari my beloved,83,-7
 91,Daniss Jenkins,DET,PG/SG,27,33.21,43.85,1.32,86,896.7,31.64,36.49,Akari my beloved,95,4
-92,De'Aaron Fox,SAS,PG,23,33.12,44.22,1.335,84,761.85,29.27,36.47,Free agent,97,5
+92,De'Aaron Fox,SAS,PG,23,33.12,44.22,1.335,84,761.85,29.27,36.47,Jason Tatum,97,5
 93,Jalen Smith,CHI,C/PF,24,33.09,43.69,1.32,89,794.15,25.55,26.66,Playoff MVP,89,-4
 94,Jalen Suggs,ORL,PG/SG,19,32.8,45,1.372,81,623.25,28.71,51.79,Akari my beloved,147,53
 95,CJ McCollum,ATL,PG/SG,14,32.8,42.27,1.289,96,459.15,26.41,34.35,Free agent,98,3
@@ -154,7 +154,7 @@ rank,name,team,pos,games,fpPerGame,lockValue,spikeFactor,lockRank,total,minPerGa
 153,Aaron Nesmith,IND,SF/SG,24,26.4,34.7,1.314,158,633.55,28.7,37.69,Free agent,157,4
 154,Alex Caruso,OKC,PF/SF,20,26.33,35.14,1.334,151,526.65,21.51,23.02,Free agent,146,-8
 155,Tristan da Silva,ORL,PF/SF,25,26.28,34.82,1.325,155,657,30.05,22.67,Free agent,141,-14
-156,Ja'Kobe Walter,TOR,SF/SG,27,26.01,34.88,1.341,154,702.3,31.35,27.89,Free agent,159,3
+156,Ja'Kobe Walter,TOR,SF/SG,27,26.01,34.88,1.341,154,702.3,31.35,27.89,High School Team,159,3
 157,Precious Achiuwa,SAC,C/PF,23,25.98,35.93,1.383,148,597.6,23.33,29.8,Free agent,174,17
 158,Aaron Gordon,LAC,C/PF,23,25.87,33.99,1.314,164,595.05,28.23,23.32,Free agent,161,3
 159,Naji Marshall,DAL,PF/SF/SG,24,25.73,33.47,1.301,165,617.55,23.03,26.9,Free agent,163,4
@@ -217,7 +217,7 @@ rank,name,team,pos,games,fpPerGame,lockValue,spikeFactor,lockRank,total,minPerGa
 216,Bennett Stirtz,OKC,PG/SG,27,19.46,27.36,1.406,211,525.35,20.01,22.02,Free agent,216,0
 217,Dennis Schröder,CHA,PG/SG,16,19.43,26.76,1.378,219,310.8,24.46,16.75,Free agent,210,-7
 218,Ryan Kalkbrenner,CHA,C,26,19.29,25.59,1.326,237,501.65,17.65,24.27,Free agent,237,19
-219,Goga Bitadze,ORL,C,25,19.26,26.35,1.368,223,481.6,18.9,29.83,Jason Tatum,247,28
+219,Goga Bitadze,ORL,C,25,19.26,26.35,1.368,223,481.6,18.9,29.83,Free agent,247,28
 220,Sam Hauser,BOS,PF/SF,29,19.14,25.42,1.328,240,555,21.3,25.4,Free agent,228,8
 221,Dean Wade,PHI,PF/SF,16,19.12,27.05,1.414,216,306,26.42,22.42,Free agent,221,0
 222,Max Strus,LAC,PF/SF,20,19.1,25.62,1.342,236,381.9,24.2,12.79,Free agent,212,-10
@@ -399,7 +399,7 @@ rank,name,team,pos,games,fpPerGame,lockValue,spikeFactor,lockRank,total,minPerGa
 ,Dominick Barlow,PHI,C/PF,10,24.63,32.61,1.324,,246.25,18.59,18.58,Free agent,,
 ,Justin Champagnie,WAS,PF,4,24.25,31.9,1.315,,97,18.33,24.25,Free agent,,
 ,Cam Thomas,UTA,PG/SG,8,22.55,29.47,1.307,,180.4,15.94,24.86,Free agent,,
-,Kevin Porter Jr.,ORL,PG/SG,8,22.26,30.89,1.388,,178.1,18.54,21.03,High School Team,,
+,Kevin Porter Jr.,ORL,PG/SG,8,22.26,30.89,1.388,,178.1,18.54,21.03,Free agent,,
 ,Maxime Raynaud,SAC,C,6,21.07,27.83,1.321,,126.4,16.98,22.49,Free agent,,
 ,Julian Strawther,DEN,PF/SF/SG,10,19.97,26.1,1.307,,199.7,17.54,21.17,Free agent,,
 ,Cason Wallace,OKC,PG/SF/SG,3,19.83,25.68,1.295,,59.5,16.3,19.83,Free agent,,
