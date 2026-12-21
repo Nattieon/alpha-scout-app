@@ -144,7 +144,7 @@ rank,name,team,pos,games,fpPerGame,lockValue,spikeFactor,lockRank,total,minPerGa
 143,Collin Gillespie,PHX,PG/SG,25,27.82,38.22,1.374,134,695.4,25.63,34.69,Free agent,140,-3
 144,Cameron Johnson,DEN,PF/SF/SG,23,27.75,35.99,1.297,147,638.2,28.08,29.65,Free agent,139,-5
 145,Jared McCain,OKC,PG/SG,28,27.73,36.82,1.328,144,776.5,28.61,35.79,The better cousin,155,10
-146,John Collins,DET,C/PF,28,27.7,38.37,1.385,131,775.5,26.09,33.41,Free agent,154,8
+146,John Collins,DET,C/PF,28,27.7,38.37,1.385,131,775.5,26.09,33.41,Playoff MVP,154,8
 147,Klay Thompson,MIA,PF/SF/SG,27,27.46,35.84,1.305,148,741.55,24.7,25.46,HA pls penetrate urself,134,-13
 148,Peyton Watson,CLE,PF/SF,25,27.28,35.63,1.306,150,682,27.2,23.72,Free agent,142,-6
 149,Terrence Shannon Jr.,MIN,PF/SF/SG,22,27.28,35.55,1.303,151,600.1,24.8,30.83,Free agent,147,-2
@@ -154,10 +154,10 @@ rank,name,team,pos,games,fpPerGame,lockValue,spikeFactor,lockRank,total,minPerGa
 153,Derrick Jones Jr.,DEN,PF/SF,25,26.5,34.79,1.313,158,662.4,27.53,23.95,Free agent,150,-3
 154,Ja'Kobe Walter,TOR,SF/SG,28,26.47,35.38,1.337,153,741.1,31.36,32.24,High School Team,162,8
 155,Pelle Larsson,MIA,SF/SG,24,26.45,34.52,1.305,161,634.85,27.88,23.39,Free agent,148,-7
-156,Aaron Nesmith,IND,SF/SG,25,26.39,34.51,1.308,162,659.65,28.81,35.94,Jason Tatum,157,1
+156,Aaron Nesmith,IND,SF/SG,25,26.39,34.51,1.308,162,659.65,28.81,35.94,Free agent,157,1
 157,Alex Caruso,OKC,PF/SF,20,26.33,35.12,1.334,155,526.65,21.51,23.02,Free agent,151,-6
 158,Tristan da Silva,ORL,PF/SF,25,26.28,34.81,1.324,157,657,30.05,22.67,Free agent,144,-14
-159,Aaron Gordon,LAC,C/PF,23,25.87,33.98,1.313,166,595.05,28.23,23.32,Free agent,159,0
+159,Aaron Gordon,LAC,C/PF,23,25.87,33.98,1.313,166,595.05,28.23,23.32,Jason Tatum,159,0
 160,Naji Marshall,DAL,PF/SF/SG,24,25.73,33.46,1.3,168,617.55,23.03,26.9,Free agent,169,9
 161,Julian Champagnie,SAS,PF/SF/SG,31,25.66,34.26,1.335,163,795.5,28.29,23.38,BillVu,163,2
 162,Kevin Huerter,DET,SF/SG,27,25.56,35.31,1.381,154,690.2,27.06,30.39,Free agent,171,9
@@ -168,7 +168,7 @@ rank,name,team,pos,games,fpPerGame,lockValue,spikeFactor,lockRank,total,minPerGa
 167,Kingston Flemings,ATL,PG/SG,24,24.85,34.99,1.408,156,596.35,25.77,42.04,Akari my beloved,180,13
 168,Zach Edey,MEM,C,24,24.75,31.45,1.271,182,593.9,20.73,29.44,BillVu,168,0
 169,Brice Sensabaugh,UTA,PF/SF/SG,30,24.61,34.64,1.408,160,738.35,20.9,30.78,TooHot2Randle,170,1
-170,Meleek Thomas,CLE,PG/SF/SG,24,24.09,30.23,1.255,190,578.15,22.25,16.7,Playoff MVP,160,-10
+170,Meleek Thomas,CLE,PG/SF/SG,24,24.09,30.23,1.255,190,578.15,22.25,16.7,Free agent,160,-10
 171,Kris Dunn,DEN,PG/SG,26,24.07,33.13,1.376,172,625.85,23.4,10.29,Free agent,165,-6
 172,Buddy Hield,CHI,SG,26,24.03,33.16,1.38,171,624.7,19.49,23.38,Free agent,174,2
 173,Keegan Murray,SAC,PF/SF,17,23.96,31.87,1.33,176,407.35,30.68,25.96,Free agent,158,-15
@@ -199,7 +199,7 @@ rank,name,team,pos,games,fpPerGame,lockValue,spikeFactor,lockRank,total,minPerGa
 198,Mo Bamba,UTA,C,19,21.86,31.19,1.427,183,415.3,17.81,7.3,Free agent,181,-17
 199,DeMar DeRozan,DEN,PF/SF/SG,24,21.77,29.59,1.359,195,522.6,21.46,27.56,Free agent,208,9
 200,Jaylen Wells,MEM,SF/SG,30,21.63,29.99,1.386,192,648.95,25.59,14.28,Free agent,185,-15
-201,Kenrich Williams,OKC,C/PF,28,21.46,28.5,1.328,208,601,22.83,21.06,Free agent,204,3
+201,Kenrich Williams,OKC,C/PF/SF,28,21.46,28.5,1.328,208,601,22.83,21.06,Free agent,204,3
 202,Ziaire Williams,LAL,SF/SG,25,21.45,29.62,1.381,194,536.25,22.24,16.06,Free agent,194,-8
 203,Robert Williams III,POR,C,22,21.42,28.95,1.352,203,471.2,16.68,18.37,Free agent,201,-2
 204,Keldon Johnson,SAS,PF/SF,25,21.11,27.95,1.324,213,527.85,23.31,18.7,Free agent,203,-1
