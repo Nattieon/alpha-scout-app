@@ -104,17 +104,17 @@ rank,name,team,pos,games,fpPerGame,lockValue,spikeFactor,lockRank,total,minPerGa
 103,Collin Murray-Boyles,TOR,C/PF,22,31.93,43.84,1.373,89,702.45,24,46.66,TooHot2Randle,141,38
 104,Daniel Gafford,DAL,C,27,31.77,43.28,1.362,92,857.75,23.85,40,Jason Tatum,100,-4
 105,Paul Reed,DET,C/PF,22,31.61,40.28,1.274,117,695.35,24.88,28.77,HA pls penetrate urself,101,-4
-106,Isaiah Hartenstein,OKC,C/PF,26,31.42,39.81,1.267,121,816.85,26.78,29.93,Tuyết Phạm,109,3
+106,Isaiah Hartenstein,OKC,C/PF,26,31.42,39.81,1.267,121,816.85,26.78,29.93,Free agent,109,3
 107,Jonathan Kuminga,MIN,PF/SF,28,31.3,39.32,1.256,127,876.35,32.16,27.54,Tuyết Phạm,106,-1
 108,Grayson Allen,CHA,SF/SG,23,31.29,41.21,1.317,105,719.6,28.64,32.18,Free agent,114,6
 109,P.J. Washington,DAL,C/PF/SF,22,31.09,41.19,1.325,106,684.05,30.47,34.26,Free agent,107,-2
 110,Duncan Robinson,DET,SF/SG,21,31.06,39.8,1.281,122,652.3,30.08,29.44,Free agent,108,-2
 111,Tre Jones,CHI,PG/SF/SG,28,31.06,39.35,1.267,126,869.6,20.31,34.99,HA pls penetrate urself,117,6
 112,Aday Mara,OKC,C/PF,23,30.91,40.94,1.325,108,710.85,23.64,38.74,The better cousin,116,4
-113,Isaiah Joe,DET,SF/SG,17,30.85,42.06,1.364,100,524.4,26.26,26.41,Akari my beloved,98,-15
+113,Isaiah Joe,DET,SF/SG,17,30.85,42.06,1.364,100,524.4,26.26,26.41,Free agent,98,-15
 114,Ivica Zubac,IND,C,23,30.73,40.88,1.33,109,706.9,25.94,38.64,HA pls penetrate urself,115,1
 115,Dillon Brooks,PHX,PF/SF/SG,27,30.59,40.68,1.33,111,826.05,29.18,38.48,TooHot2Randle,113,-2
-116,Jaime Jaquez Jr.,MIL,PF/SF/SG,24,30.43,39.54,1.299,123,730.3,27.67,34.74,TooHot2Randle,112,-4
+116,Jaime Jaquez Jr.,MIL,PF/SF/SG,24,30.43,39.54,1.299,123,730.3,27.67,34.74,Free agent,112,-4
 117,Derik Queen,NOP,C/PF,30,30.4,38.92,1.28,128,912,21.9,27.97,Free agent,104,-13
 118,Saddiq Bey,NOP,PF/SF,30,30.23,40.2,1.33,118,906.85,28.68,22.77,HA pls penetrate urself,110,-8
 119,Kel'el Ware,MIL,C/PF,30,30.19,41.63,1.379,103,905.8,22.94,34.44,HA pls penetrate urself,122,3
@@ -172,11 +172,11 @@ rank,name,team,pos,games,fpPerGame,lockValue,spikeFactor,lockRank,total,minPerGa
 171,Kris Dunn,DEN,PG/SG,26,24.07,33.13,1.376,172,625.85,23.4,10.29,Free agent,165,-6
 172,Buddy Hield,CHI,SG,26,24.03,33.16,1.38,171,624.7,19.49,23.38,Free agent,174,2
 173,Keegan Murray,SAC,PF/SF,17,23.96,31.87,1.33,176,407.35,30.68,25.96,Free agent,158,-15
-174,Keaton Wagler,LAC,PG/SG,27,23.88,31.52,1.32,180,644.65,21.29,25.39,Free agent,179,5
+174,Keaton Wagler,LAC,PG/SG,27,23.88,31.52,1.32,180,644.65,21.29,25.39,Tuyết Phạm,179,5
 175,Landry Shamet,NYK,SF/SG,27,23.82,31.97,1.343,175,643.05,28.41,28.3,Free agent,178,3
 176,Jordan Poole,BKN,PG/SG,24,23.74,33.32,1.403,170,569.8,20.78,9.52,Free agent,156,-20
 177,Zaccharie Risacher,DAL,SF,27,23.74,31.54,1.328,179,641,24.19,27.17,Free agent,183,6
-178,Egor Dëmin,BKN,PG/SG,21,23.67,33.76,1.426,167,497.1,22.39,29.2,Free agent,189,11
+178,Egor Dëmin,BKN,PG/SG,21,23.67,33.76,1.426,167,497.1,22.39,29.2,Akari my beloved,189,11
 179,Jordan Goodwin,PHX,SF/SG,24,23.67,30.73,1.298,186,568.05,21.13,25.78,Free agent,182,3
 180,Matisse Thybulle,LAL,SF/SG,27,23.66,30.86,1.304,185,638.9,23.57,19.9,Free agent,166,-14
 181,T.J. McConnell,IND,PG,15,23.66,31.01,1.311,184,354.9,15.05,23.72,Free agent,187,6
@@ -401,7 +401,7 @@ rank,name,team,pos,games,fpPerGame,lockValue,spikeFactor,lockRank,total,minPerGa
 ,Tobias Harris,SAS,PF,3,26.03,32.6,1.252,,78.1,20.17,26.03,Free agent,,
 ,Dominick Barlow,PHI,C/PF,10,24.63,32.59,1.324,,246.25,18.59,18.58,Free agent,,
 ,Justin Champagnie,WAS,PF,4,24.25,31.87,1.314,,97,18.33,24.25,Free agent,,
-,Kevin Porter Jr.,ORL,PG/SG,8,22.26,30.87,1.387,,178.1,18.54,21.03,Free agent,,
+,Kevin Porter Jr.,ORL,PG/SG,8,22.26,30.87,1.387,,178.1,18.54,21.03,TooHot2Randle,,
 ,Cam Thomas,UTA,PG/SG,9,20.29,27.23,1.342,,182.65,15.53,21.13,Free agent,,
 ,Julian Strawther,DEN,PF/SF/SG,10,19.97,26.08,1.306,,199.7,17.54,21.17,Free agent,,
 ,Cason Wallace,OKC,PG/SF/SG,3,19.83,25.66,1.294,,59.5,16.3,19.83,Free agent,,
