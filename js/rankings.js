@@ -45,7 +45,7 @@ async function weekSummary(season, week, scoring, { complete, final, fresh }) {
 let cache = null;   // {key, at, players, today, teamGames}
 /**
  * Everyone's games this season. Re-used for 5 minutes unless `fresh`.
- * Returns {players: [{pid, name, team, pos, games: [[date, fp, min]]}], today, teamGames, at}
+ * Returns {players: [{pid, name, team, pos, games: [[date, fp, min, team]]}], today, teamGames, at}
  */
 export async function seasonPlayers(scoring, { fresh = false } = {}) {
   const key = scoringKey(scoring);
@@ -68,8 +68,8 @@ export async function seasonPlayers(scoring, { fresh = false } = {}) {
     for (const [pid, gs] of Object.entries(s.games)) {
       if (isTeam(pid, s.meta[pid])) continue;
       const p = by.get(pid) || { pid, games: [] };
-      p.games.push(...gs);
       const [name, team, pos] = s.meta[pid];
+      p.games.push(...gs.map((g) => [g[0], g[1], g[2], team]));   // 4th: the team he played for that week
       Object.assign(p, { name, team, pos });     // later weeks win (trades, position changes)
       by.set(pid, p);
     }

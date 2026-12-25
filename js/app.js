@@ -3,6 +3,7 @@ import { buildModel, DEFAULTS, dow, md, normalizeMarks, todayET } from "./model.
 import { openHistory } from "./history.js?v=__V__";
 import { openRankings, rankMap, seasonPlayers } from "./rankings.js?v=__V__";
 import { openTeam } from "./team.js?v=__V__";
+import { openBackups } from "./backups.js?v=__V__";
 import { LAB } from "./lab.js?v=__V__";
 
 const $ = (id) => document.getElementById(id);
@@ -96,7 +97,7 @@ async function findLeagues(username, { auto = false, asMe = false } = {}) {
 // ------------------------------------------------------------------ league
 async function openLeague(username, leagueId, rosterId = null) {
   closeSwitcher();
-  $("history").hidden = true; $("rankings").hidden = true; $("team").hidden = true;
+  $("history").hidden = true; $("rankings").hidden = true; $("team").hidden = true; $("backups").hidden = true;
   $("onboard").hidden = true; $("dash").hidden = false;
   $("board").innerHTML = '<div class="skeleton"></div>';
   ["decide", "swaps", "tonight"].forEach((id) => ($(id).innerHTML = ""));
@@ -176,7 +177,7 @@ function showRankings() {
   for (const r of raw.rosters) for (const pid of [...(r.players || []), ...(r.reserve || [])]) owners[pid] = { rosterId: r.roster_id, team: teamName(raw, r.roster_id) };
   const m = me();
   const mine = m && raw.rosters.find((r) => r.owner_id === m.user_id || (r.co_owners || []).includes(m.user_id));
-  $("dash").hidden = true; $("history").hidden = true; $("rankings").hidden = false;
+  $("dash").hidden = true; $("backups").hidden = true; $("history").hidden = true; $("rankings").hidden = false;
   window.scrollTo(0, 0);
   openRankings($("rankings"), { scoring: raw.league.scoring_settings, owners, myRosterId: mine?.roster_id ?? myRosterId(raw.rosters), leagueName: raw.league.name,
     onClose: () => { $("rankings").hidden = true; $("dash").hidden = false; refreshRankBadges(); } });
@@ -188,17 +189,29 @@ function showTeam() {
   closeSwitcher();
   const raw = ctx.raw, m = me();
   const mine = m && raw.rosters.find((r) => r.owner_id === m.user_id || (r.co_owners || []).includes(m.user_id));
-  $("dash").hidden = true; $("history").hidden = true; $("rankings").hidden = true; $("team").hidden = false;
+  $("dash").hidden = true; $("backups").hidden = true; $("history").hidden = true; $("rankings").hidden = true; $("team").hidden = false;
   openTeam($("team"), { raw, teamName, rosterId: raw.viewRosterId ?? mine?.roster_id ?? myRosterId(raw.rosters),
     onClose: () => { $("team").hidden = true; $("dash").hidden = false; } });
 }
 $("open-team").addEventListener("click", () => { if (ctx?.raw) showTeam(); });
 
+// ------------------------------------------------------------------ backup watchlist
+function showBackups() {
+  closeSwitcher();
+  const raw = ctx.raw, m = me();
+  const mine = m && raw.rosters.find((r) => r.owner_id === m.user_id || (r.co_owners || []).includes(m.user_id));
+  $("dash").hidden = true; $("history").hidden = true; $("rankings").hidden = true; $("team").hidden = true; $("backups").hidden = false;
+  window.scrollTo(0, 0);
+  openBackups($("backups"), { raw, teamName, rosterId: mine?.roster_id ?? myRosterId(raw.rosters),
+    onClose: () => { $("backups").hidden = true; $("dash").hidden = false; } });
+}
+$("open-backups").addEventListener("click", () => { if (ctx?.raw) showBackups(); });
+
 function showHistory() {
   closeSwitcher();
   const m = me(), raw = ctx.raw;
   const mine = m && raw.rosters.find((r) => r.owner_id === m.user_id || (r.co_owners || []).includes(m.user_id));
-  $("dash").hidden = true; $("history").hidden = false;
+  $("dash").hidden = true; $("backups").hidden = true; $("history").hidden = false;
   window.scrollTo(0, 0);
   openHistory($("history"), { leagueId: ctx.leagueId, mineRosterId: mine?.roster_id ?? null, preferRosterId: myRosterId(raw.rosters),
     onClose: () => { $("history").hidden = true; $("dash").hidden = false; } });
