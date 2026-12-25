@@ -165,8 +165,13 @@ html.lab .wrap::before { content: "LAB · experimental formula · separate setti
 .ta-heat { font-size: 12.5px; }
 .ta-heat td.hn { white-space: nowrap; max-width: 9em; overflow: hidden; text-overflow: ellipsis; font-weight: 600; }
 .ta-heat td.hc { text-align: center; font-variant-numeric: tabular-nums; padding: 7px 4px; min-width: 2.8em; }
-.bk-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr); gap: 10px; padding: 10px 0; border-top: 1px solid var(--line); }
-@media (max-width: 640px) { .bk-row { grid-template-columns: 1fr; } }
+.bk-row { border-top: 1px solid var(--line); padding: 10px 0; }
+.bk-row > summary { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr); gap: 10px; cursor: pointer; list-style: none; }
+.bk-row > summary::-webkit-details-marker { display: none; }
+@media (max-width: 640px) { .bk-row > summary { grid-template-columns: 1fr; } }
+.bk-more { color: var(--accent); } .bk-row[open] .bk-more { opacity: .6; }
+.bk-table { margin-top: 8px; font-size: 13px; } .bk-table tr.top td { background: color-mix(in srgb, var(--lock) 10%, transparent); }
+.bk-tag.none { opacity: .8; }
 .bk-who { display: flex; flex-direction: column; gap: 6px; }
 .bk-mate.minor { opacity: .7; font-size: 13px; }
 .bk-tag { align-self: flex-start; font: 600 11px/1 var(--display); letter-spacing: .08em; text-transform: uppercase; padding: 4px 7px; border-radius: 6px; background: var(--raised); color: var(--muted); }

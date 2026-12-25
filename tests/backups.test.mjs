@@ -50,11 +50,27 @@ test("too few games without him: 'few'", () => {
   assert.equal(r.tag, "few");
 });
 
-test("bench players and stars who never missed a game are left out", () => {
+test("bench players are left out; a star who never missed is listed with blank candidates", () => {
   const D = days(12);
   const ironman = P("ironman", D.map((d) => G(d, 50, 35)));
   const bench = P("bench", D.slice(0, 9).map((d) => G(d, 15, 12)));
-  assert.deepEqual(backupSplits([ironman, bench], { AAA: D }), []);
+  const rows = backupSplits([ironman, bench], { AAA: D });
+  assert.equal(rows.length, 1);
+  assert.equal(rows[0].x.pid, "ironman");
+  assert.equal(rows[0].tag, "none");
+  assert.equal(rows[0].mates[0].pid, "bench");
+  assert.equal(rows[0].mates[0].wo.n, 0);          // no games without him: shown blank
+  assert.equal(rows[0].mates[0].wo.fp, null);
+  assert.equal(rows[0].mates[0].gainFp, null);
+});
+
+test("every teammate is listed as a candidate, not just the top few", () => {
+  const D = days(16);
+  const on = D.slice(0, 10), off = D.slice(10);
+  const star = P("star", on.map((d) => G(d, 50, 34)));
+  const mates = Array.from({ length: 9 }, (_, i) => P(`m${i}`, D.map((d) => G(d, 10 + i, 10 + i))));
+  const [r] = backupSplits([star, ...mates], { AAA: D });
+  assert.equal(r.mates.length, 9);
 });
 
 test("a player traded in: only his games for the new team count, from his first game there", () => {
