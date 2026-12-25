@@ -165,6 +165,18 @@ html.lab .wrap::before { content: "LAB · experimental formula · separate setti
 .ta-heat { font-size: 12.5px; }
 .ta-heat td.hn { white-space: nowrap; max-width: 9em; overflow: hidden; text-overflow: ellipsis; font-weight: 600; }
 .ta-heat td.hc { text-align: center; font-variant-numeric: tabular-nums; padding: 7px 4px; min-width: 2.8em; }
+.bk-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr); gap: 10px; padding: 10px 0; border-top: 1px solid var(--line); }
+@media (max-width: 640px) { .bk-row { grid-template-columns: 1fr; } }
+.bk-who { display: flex; flex-direction: column; gap: 6px; }
+.bk-mate.minor { opacity: .7; font-size: 13px; }
+.bk-tag { align-self: flex-start; font: 600 11px/1 var(--display); letter-spacing: .08em; text-transform: uppercase; padding: 4px 7px; border-radius: 6px; background: var(--raised); color: var(--muted); }
+.bk-tag.clear { background: color-mix(in srgb, var(--lock) 18%, transparent); color: var(--lock); }
+.bk-tag.shared { background: color-mix(in srgb, var(--risk) 14%, transparent); color: var(--risk); }
+.bk-own { font-size: 12px; color: var(--muted); }
+.bk-own.fa { color: var(--lock); font-weight: 600; } .bk-own.mine { color: var(--accent); font-weight: 600; }
+.bk-worth { font: 600 11px/1 var(--display); letter-spacing: .06em; text-transform: uppercase; padding: 3px 6px; border-radius: 6px; background: var(--lock); color: var(--bg); }
+.bk-st { font-size: 12px; color: var(--muted); } .bk-st.out { color: var(--risk); font-weight: 600; }
+.bk-who .up { color: var(--lock); } .bk-who .down { color: var(--risk); }
 .ta-heat th { text-align: center; padding: 8px 4px; }
 .rkb { font: 600 11px/1 var(--display); letter-spacing: .04em; color: var(--muted); border: 1px solid var(--line); border-radius: 6px; padding: 2px 5px; margin-left: 4px; white-space: nowrap; }
 .rkb.t70 { color: var(--accent); border-color: color-mix(in srgb, var(--accent) 50%, var(--line)); }
@@ -356,6 +368,7 @@ details.settings .cushion { margin-top: 12px; }
     <button id="nav-dash" aria-current="page">Matchup</button>
     <button id="nav-rank">Rankings</button>
     <button id="nav-team">Team</button>
+    <button id="nav-back">Backups</button>
     <button id="nav-hist">History</button>
   </nav>
   <section class="switcher" id="switcher" hidden aria-label="Switch matchup"></section>
@@ -376,6 +389,7 @@ details.settings .cushion { margin-top: 12px; }
   <main id="history" class="history" hidden></main>
   <main id="rankings" class="history rankings" hidden></main>
   <main id="team" class="history rankings team" hidden></main>
+  <main id="backups" class="history rankings team" hidden></main>
 
   <main id="dash" hidden>
     <section class="board" id="board"><div class="skeleton"></div></section>
