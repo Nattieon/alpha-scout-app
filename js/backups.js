@@ -2,8 +2,9 @@
 // For every key player (a real starter: 8+ games, FP/G and minutes above the bars below) it looks at the
 // games his team has already played WITHOUT him this season and compares each teammate's minutes and
 // fantasy points in those games with the games he played. The teammate who gains most is his backup.
-// "Takes the role" = one teammate absorbs a big share of his minutes; "shared" = the minutes are split
-// (a committee, like a backup center), which is the case where a waiver claim usually disappoints.
+// "Takes the role" = one fantasy-relevant teammate gains clearly more than anyone else; "shared" = the gains are
+// split (a committee, like a backup center), which is the case where a waiver claim usually disappoints.
+// Deep-bench players who go from 3 to 12 minutes are left out of that test (under REL_FPG without him).
 // Data: the same season summaries as Rankings (each game: date, points in this league's scoring, minutes,
 // the team he played for that week) and the season schedule. Display only: nothing here changes a call.
 import * as S from "./sleeper.js?v=__V__";
@@ -13,9 +14,10 @@ export const KEY_GAMES = 8;     // a key player has played at least this many ga
 export const KEY_FPG = 38;      // ... averages at least this many fantasy points
 export const KEY_MIN = 26;      // ... and this many minutes
 export const MIN_SAMPLE = 3;    // games without (and with) him before a split counts
-export const CLEAR_SHARE = 0.4; // the top teammate takes at least this share of his minutes ...
-export const CLEAR_GAIN = 8;    // ... and gains at least this many minutes ...
-export const CLEAR_GAP = 0.6;   // ... and the next teammate gains at most this share of the top one's gain
+export const REL_FPG = 20;      // a candidate counts as fantasy-relevant from this many FP/G without him
+export const CLEAR_GAIN = 8;    // "takes the role": the top relevant teammate gains at least this many FP/G ...
+export const CLEAR_TOP = 25;    // ... scores at least this many FP/G without him ...
+export const CLEAR_GAP = 0.65;  // ... and the next relevant teammate gains at most this share of his gain
 
 const avg = (xs) => (xs.length ? xs.reduce((a, b) => a + b, 0) / xs.length : null);
 const split = (games) => ({ n: games.length, fp: avg(games.map((g) => g[1])), min: avg(games.map((g) => g[2])) });
@@ -66,16 +68,19 @@ export function backupSplits(players, teamDates) {
     }
     // order: biggest fantasy gain (enough games on both sides) first; then any games without him; then the rest
     // (no data yet) by same position first, then minutes
-    const rank = (m) => (m.wo.n >= MIN_SAMPLE && m.gainFp !== null ? 2 : m.wo.n > 0 ? 1 : 0);
+    const rank = (m) => (m.wo.n >= MIN_SAMPLE && m.gainFp !== null ? (m.wo.fp >= REL_FPG ? 3 : 2) : m.wo.n > 0 ? 1 : 0);
     mates.sort((p, q) => (rank(q) - rank(p)) || ((q.gainFp ?? -1e9) - (p.gainFp ?? -1e9))
       || ((q.wo.fp ?? -1) - (p.wo.fp ?? -1)) || ((q.same ? 1 : 0) - (p.same ? 1 : 0)) || ((q.with.min ?? 0) - (p.with.min ?? 0)));
     const top = mates[0];
     let tag = missed.length ? "few" : "none", share = null;
-    const gains = mates.filter((m) => m.wo.n >= MIN_SAMPLE && m.gainMin !== null).map((m) => m.gainMin).sort((p, q) => q - p);
-    if (top && top.wo.n >= MIN_SAMPLE && gains.length) {
-      const [g1, g2] = gains;
-      share = g1 / mpg;
-      tag = g1 >= CLEAR_GAIN && share >= CLEAR_SHARE && !(g2 > g1 * CLEAR_GAP) ? "clear" : "shared";
+    const rel = mates.filter((m) => m.wo.n >= MIN_SAMPLE && m.gainFp !== null && m.wo.fp >= REL_FPG);
+    if (top && top.wo.n >= MIN_SAMPLE) {
+      tag = "shared";
+      if (rel.length && rel[0] === top) {
+        const g1 = top.gainFp, g2 = rel[1]?.gainFp ?? 0;
+        share = g1 / fpg;
+        if (g1 >= CLEAR_GAIN && top.wo.fp >= CLEAR_TOP && !(g2 > g1 * CLEAR_GAP)) tag = "clear";
+      }
     }
     rows.push({ x: { pid: x.pid, name: x.name, team: T, pos: x.pos, fpg, mpg, gp: x.games.length, missed: missed.length, missedDates: missed },
       mates, tag, share });
@@ -165,8 +170,8 @@ function draw() {
   el.innerHTML = `
     <div class="h-head"><h2>Backup watchlist</h2><button class="chip" id="bk-close">Back</button></div>
     <p class="muted rk-sub">When a key player sits, who takes his role? Built from the games his team has already played <b>without</b> him this season:
-      each teammate's points and minutes in those games vs the games he played. <b>Takes the role</b> = one teammate soaks up a big share of his minutes;
-      <b>Shared role</b> = the minutes get split (the Jaxson Hayes case: a claim that disappoints). <b>Worth a claim</b> = takes the role, is a free agent,
+      each teammate's points and minutes in those games vs the games he played. <b>Takes the role</b> = one teammate gains clearly more than anyone else;
+      <b>Shared role</b> = the extra points get split (the Jaxson Hayes case: a claim that disappoints). <b>Worth a claim</b> = takes the role, is a free agent,
       and scored at least ${f1(V.bar)} FP/G without him (your 10th best player now). Tap a player for every candidate on his team; blank = no games without him yet.</p>
     <div class="rk-controls"><label class="f"><input type="checkbox" id="bk-fa"${V.faOnly ? " checked" : ""}> Only list candidates who are free agents</label></div>
     <section class="ta-card"><h3>Out or questionable now</h3>

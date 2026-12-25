@@ -41,7 +41,7 @@ Read this first. It carries the decisions and context from earlier sessions so a
 
 ## Backup watchlist (js/backups.js)
 - "Backups" button next to Team. For every key player (8+ games, 38+ FP/G, 26+ min) who has missed games, compares each teammate's FP/G and minutes in the team's games WITHOUT him vs WITH him (this season, games for that team only; a traded-in player counts from his first game there).
-- Tags: "Takes the role" = top teammate gains 8+ min, at least 40% of his minutes, next teammate gains at most 60% as much; "Shared role" otherwise (committee, the Jaxson Hayes case); "Too few games" under 3 games without him.
+- Tags (on FP/G gained, among teammates scoring 20+ FP/G without him; minutes misled: deep-bench 3→12 min jumps): "Takes the role" = top gains 8+ FP/G, scores 25+ without him, next relevant teammate gains at most 65% as much; "Shared role" otherwise (committee, the Jaxson Hayes case); "Too few games" under 3 games without him; "Hasn't missed a game" with every candidate listed blank. Every teammate is listed per key player.
 - "Worth a claim" = takes the role, free agent, and scored at least his 10th-best player's FP/G without him. Sections: out/questionable now (Sleeper injury status from the players dump), then a watchlist sorted by games missed.
 - Why (his words): in this league waiting for proof loses the player; the edge is deciding ahead which backups are worth #1 (rolling waivers, no reset).
 - Data: rankings' season summaries; each game now carries the team he played for that week (4th element).
