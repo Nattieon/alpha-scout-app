@@ -111,7 +111,7 @@ rank,name,team,pos,games,fpPerGame,lockValue,spikeFactor,lockRank,total,minPerGa
 110,Christian Braun,DEN,SF/SG,27,31.09,40.78,1.312,109,839.45,31.97,18.4,Playoff MVP,97,-13
 111,Tre Jones,CHI,PG/SF/SG,30,31.05,39.25,1.264,126,931.6,20.35,36.61,Jason’s crush,116,5
 112,Ryan Rollins,MIL,PG/SG,30,31.05,41.42,1.334,104,931.6,26.22,44.72,High School Team,126,14
-113,Duncan Robinson,DET,SF/SG,23,30.98,39.78,1.284,120,712.5,29.85,30.78,Bạch Quốc Công,115,2
+113,Duncan Robinson,DET,SF/SG,23,30.98,39.78,1.284,120,712.5,29.85,30.78,Free agent,115,2
 114,Grayson Allen,CHA,SF/SG,25,30.87,41.25,1.337,105,771.65,28.12,33.02,Free agent,110,-4
 115,Isaiah Joe,DET,SF/SG,19,30.7,41.54,1.353,103,583.35,26.34,27.53,Free agent,105,-10
 116,Saddiq Bey,NOP,PF/SF,32,30.6,40.61,1.327,113,979.25,28.67,31.08,Jason’s crush,111,-5
@@ -126,7 +126,7 @@ rank,name,team,pos,games,fpPerGame,lockValue,spikeFactor,lockRank,total,minPerGa
 125,Josh Hart,NYK,PF/SF/SG,25,29.47,37.89,1.286,138,736.7,31.87,33.36,TooHot2Randle,127,2
 126,Rui Hachimura,DEN,PF/SF,25,29.32,37.42,1.276,144,733,29.61,25.52,Uncle Drew 👴🏾,123,-3
 127,Toumani Camara,POR,PF/SF/SG,30,29.05,39.47,1.359,124,871.5,32.16,33.91,Playoff MVP,141,14
-128,Neemias Queta,BOS,C,28,29.01,38.09,1.313,135,812.3,23.53,35.17,Free agent,132,4
+128,Neemias Queta,BOS,C,28,29.01,38.09,1.313,135,812.3,23.53,35.17,Bạch Quốc Công,132,4
 129,Mikel Brown Jr.,BKN,PG/SG,25,28.98,37.97,1.31,137,724.5,26.76,37.56,RISS MVP,131,2
 130,Tari Eason,HOU,SF/SG,30,28.89,37.25,1.289,147,866.6,24.24,41.27,Jason’s crush,135,5
 131,Alex Sarr,WAS,C/PF,30,28.83,39.15,1.358,127,864.95,26.43,30.98,Bạch Quốc Công,134,3
@@ -152,7 +152,7 @@ rank,name,team,pos,games,fpPerGame,lockValue,spikeFactor,lockRank,total,minPerGa
 151,Terrence Shannon Jr.,MIN,PF/SF/SG,23,27.14,35.28,1.3,154,624.3,24.77,28.9,Free agent,150,-1
 152,Derrick Jones Jr.,DEN,PF/SF,27,27.09,35.43,1.308,153,731.4,26.99,27.56,Free agent,155,3
 153,Aaron Wiggins,ATL,PF/SF/SG,26,26.97,34.25,1.27,165,701.2,25.67,24.41,Free agent,153,0
-154,Quentin Grimes,LAL,SF/SG,28,26.96,39.03,1.447,128,754.95,29,23.89,Free agent,146,-8
+154,Quentin Grimes,LAL,SF/SG,28,26.96,39.03,1.447,128,754.95,29,23.89,High School Team,146,-8
 155,Pelle Larsson,MIA,SF/SG,26,26.84,34.82,1.297,161,697.9,27.92,25.27,Free agent,152,-3
 156,Tristan da Silva,ORL,PF/SF,27,26.71,35.09,1.314,157,721.3,30.42,23.11,Free agent,158,2
 157,Alex Caruso,OKC,PF/SF,20,26.33,35.13,1.334,156,526.65,21.51,23.02,Free agent,157,0
@@ -218,7 +218,7 @@ rank,name,team,pos,games,fpPerGame,lockValue,spikeFactor,lockRank,total,minPerGa
 217,Andrew Wiggins,MIA,PF/SF/SG,28,19.99,26.69,1.335,225,559.8,23.51,11.45,Free agent,212,-5
 218,Bennett Stirtz,OKC,PG/SG,30,19.97,27.88,1.396,218,599.2,20.62,21.35,Free agent,221,3
 219,Sandro Mamukelashvili,LAL,C/PF,30,19.93,27.91,1.4,217,597.9,20.22,11.99,Free agent,213,-6
-220,Morez Johnson Jr.,DAL,C/PF,28,19.71,28.43,1.443,213,551.9,19.67,34.32,High School Team,251,31
+220,Morez Johnson Jr.,DAL,C/PF,28,19.71,28.43,1.443,213,551.9,19.67,34.32,Free agent,251,31
 221,Collin Sexton,LAL,PG/SG,29,19.66,26.13,1.329,232,570.25,17.24,18,Free agent,220,-1
 222,Moritz Wagner,BKN,C,21,19.49,26.54,1.362,227,409.25,16.05,10.89,Free agent,217,-5
 223,Baylor Scheierman,BOS,PF/SF/SG,30,19.4,28.99,1.495,203,581.9,20.21,31.11,Free agent,219,-4
