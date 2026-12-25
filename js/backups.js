@@ -32,7 +32,8 @@ export function teamDatesOf(schedule) {
  * players: [{pid, name, team, pos, games: [[date, fp, min, team], ...]}] (this season, completed games only).
  * teamDates: {team: [date, ...]}. Returns one row per key player who has missed games:
  * {x: {pid, name, team, fpg, mpg, gp, missed, missedDates}, mates: [{pid, name, wo, with, gainMin, gainFp}], tag, share}
- * tag: "clear" | "shared" | "few" (fewer than MIN_SAMPLE games without him).
+ * tag: "clear" | "shared" | "few" (fewer than MIN_SAMPLE games without him) | "none" (hasn't missed a game).
+ * mates: every teammate on his team now; a split with n = 0 (fp/min null) means no data yet.
  */
 export function backupSplits(players, teamDates) {
   const byTeam = {};
@@ -50,24 +51,26 @@ export function backupSplits(players, teamDates) {
     const from = other ? mine[0][0] : "";
     const played = new Set(mine.map((g) => g[0]));
     const missed = teamDates[T].filter((d) => d >= from && !played.has(d));
-    if (!missed.length) continue;
     const off = new Set(missed);
     const mates = [];
     for (const y of byTeam[T]?.values() || []) {
       if (y.pid === x.pid) continue;
       const ys = y.games.filter((g) => g[3] === T);
+      if (!ys.length || y.team !== T) continue;          // only players on this team now
       const wo = ys.filter((g) => off.has(g[0])), wi = ys.filter((g) => played.has(g[0]));
-      if (!wo.length) continue;
-      const a = split(wo), b = split(wi);
-      const ok = b.n >= MIN_SAMPLE;
-      mates.push({ pid: y.pid, name: y.name, pos: y.pos, wo: a, with: b,
+      const a = split(wo), b = split(wi);                // n = 0: no data yet (shown blank)
+      const ok = a.n > 0 && b.n >= MIN_SAMPLE;
+      const same = (y.pos || []).some((q) => (x.pos || []).includes(q));
+      mates.push({ pid: y.pid, name: y.name, pos: y.pos, same, wo: a, with: b,
         gainMin: ok ? a.min - b.min : null, gainFp: ok ? a.fp - b.fp : null });
     }
-    // order: biggest fantasy gain (a big enough sample on both sides) first, then points without him
-    mates.sort((p, q) => ((q.wo.n >= MIN_SAMPLE ? 1 : 0) - (p.wo.n >= MIN_SAMPLE ? 1 : 0))
-      || ((q.gainFp ?? -1e9) - (p.gainFp ?? -1e9)) || (q.wo.fp - p.wo.fp));
+    // order: biggest fantasy gain (enough games on both sides) first; then any games without him; then the rest
+    // (no data yet) by same position first, then minutes
+    const rank = (m) => (m.wo.n >= MIN_SAMPLE && m.gainFp !== null ? 2 : m.wo.n > 0 ? 1 : 0);
+    mates.sort((p, q) => (rank(q) - rank(p)) || ((q.gainFp ?? -1e9) - (p.gainFp ?? -1e9))
+      || ((q.wo.fp ?? -1) - (p.wo.fp ?? -1)) || ((q.same ? 1 : 0) - (p.same ? 1 : 0)) || ((q.with.min ?? 0) - (p.with.min ?? 0)));
     const top = mates[0];
-    let tag = "few", share = null;
+    let tag = missed.length ? "few" : "none", share = null;
     const gains = mates.filter((m) => m.wo.n >= MIN_SAMPLE && m.gainMin !== null).map((m) => m.gainMin).sort((p, q) => q - p);
     if (top && top.wo.n >= MIN_SAMPLE && gains.length) {
       const [g1, g2] = gains;
@@ -75,7 +78,7 @@ export function backupSplits(players, teamDates) {
       tag = g1 >= CLEAR_GAIN && share >= CLEAR_SHARE && !(g2 > g1 * CLEAR_GAP) ? "clear" : "shared";
     }
     rows.push({ x: { pid: x.pid, name: x.name, team: T, pos: x.pos, fpg, mpg, gp: x.games.length, missed: missed.length, missedDates: missed },
-      mates: mates.slice(0, 3), tag, share });
+      mates, tag, share });
   }
   return rows.sort((p, q) => q.x.missed - p.x.missed || q.x.fpg - p.x.fpg);
 }
@@ -121,42 +124,58 @@ function ownerOf(pid) {
 
 function rowHtml(r) {
   const x = r.x, st = V.dump[x.pid]?.injury_status || "";
-  const m = r.mates[0];
-  const tagTxt = { clear: "Takes the role", shared: "Shared role", few: "Too few games" }[r.tag];
-  const mateHtml = (y, main) => {
+  const tagTxt = { clear: "Takes the role", shared: "Shared role", few: "Too few games", none: "Hasn't missed a game" }[r.tag];
+  const top = r.mates[0];
+  const topO = top && ownerOf(top.pid);
+  const worth = top && r.tag === "clear" && topO.fa && top.wo.fp >= V.bar;
+  const cell = (v, d = 1) => (v === null || v === undefined ? "" : d ? f1(v) : String(v));
+  const list = V.faOnly ? r.mates.filter((y) => ownerOf(y.pid).fa) : r.mates;
+  const rows = list.map((y) => {
     const o = ownerOf(y.pid);
-    const worth = main && r.tag === "clear" && o.fa && y.wo.fp >= V.bar;
-    return `<div class="bk-mate${main ? "" : " minor"}">
-      <div><b>${esc(y.name)}</b> <span class="bk-own${o.fa ? " fa" : o.mine ? " mine" : ""}">${esc(o.label)}</span>${worth ? ' <span class="bk-worth">Worth a claim</span>' : ""}</div>
-      <div class="pmeta">Without him: <b>${f1(y.wo.fp)}</b> FP/G, ${f1(y.wo.min)} min (${y.wo.n} g) · with him: ${f1(y.with.fp)}, ${f1(y.with.min)} min (${y.with.n} g)${y.gainFp !== null ? ` · <b class="${y.gainFp >= 0 ? "up" : "down"}">${sgn(y.gainFp)}</b> FP/G` : ""}</div></div>`;
-  };
-  return `<div class="bk-row">
-    <div class="bk-x"><b>${esc(x.name)}</b>${st ? ` <span class="bk-st${OUT.has(st) ? " out" : ""}">${esc(st)}</span>` : ""}
-      <div class="pmeta">${esc(x.team)} · ${f1(x.fpg)} FP/G · ${f1(x.mpg)} min · missed ${x.missed} of ${x.missed + x.gp} games</div></div>
-    <div class="bk-who"><span class="bk-tag ${r.tag}">${tagTxt}</span>${m ? mateHtml(m, true) : '<span class="muted">No teammate data</span>'}
-      ${r.mates.slice(1, 3).map((y) => mateHtml(y, false)).join("")}</div></div>`;
+    return `<tr class="${y === top && r.tag !== "none" ? "top" : ""}">
+      <td><b>${esc(y.name)}</b><div class="pmeta">${esc((y.pos || []).join("/"))}</div></td>
+      <td class="bk-own${o.fa ? " fa" : o.mine ? " mine" : ""}">${esc(o.label)}</td>
+      <td class="num">${cell(y.wo.n ? y.wo.fp : null)}</td><td class="num">${cell(y.wo.n ? y.wo.min : null)}</td><td class="num">${y.wo.n || ""}</td>
+      <td class="num hide-s">${cell(y.with.n ? y.with.fp : null)}</td><td class="num hide-s">${cell(y.with.n ? y.with.min : null)}</td>
+      <td class="num">${y.gainFp === null ? "" : `<b class="${y.gainFp >= 0 ? "up" : "down"}">${sgn(y.gainFp)}</b>`}</td></tr>`;
+  }).join("");
+  return `<details class="bk-row"${V.open?.has(x.pid) ? " open" : ""} data-pid="${esc(x.pid)}">
+    <summary>
+      <div class="bk-x"><b>${esc(x.name)}</b>${st ? ` <span class="bk-st${OUT.has(st) ? " out" : ""}">${esc(st)}</span>` : ""}
+        <div class="pmeta">${esc(x.team)} · ${f1(x.fpg)} FP/G · ${f1(x.mpg)} min · missed ${x.missed} of ${x.missed + x.gp} games</div></div>
+      <div class="bk-who"><span class="bk-tag ${r.tag}">${tagTxt}</span>
+        ${top && r.tag !== "none" && top.wo.n ? `<div><b>${esc(top.name)}</b> <span class="bk-own${topO.fa ? " fa" : topO.mine ? " mine" : ""}">${esc(topO.label)}</span>${worth ? ' <span class="bk-worth">Worth a claim</span>' : ""}
+          <div class="pmeta">Without him: <b>${f1(top.wo.fp)}</b> FP/G, ${f1(top.wo.min)} min (${top.wo.n} g)${top.gainFp !== null ? ` · <b class="${top.gainFp >= 0 ? "up" : "down"}">${sgn(top.gainFp)}</b> vs with him` : ""}</div></div>`
+          : '<div class="pmeta">No games without him yet: candidates listed blank below</div>'}
+        <span class="pmeta bk-more">All ${list.length} candidates ▾</span></div>
+    </summary>
+    <div class="rk-wrap"><table class="rk-table bk-table">
+      <thead><tr><th>Candidate</th><th>Owner</th><th class="num">FP/G w/o</th><th class="num">Min w/o</th><th class="num">G w/o</th><th class="num hide-s">FP/G with</th><th class="num hide-s">Min with</th><th class="num">Gain</th></tr></thead>
+      <tbody>${rows || '<tr><td colspan="8" class="muted">No free-agent candidates on this team.</td></tr>'}</tbody></table></div>
+  </details>`;
 }
 
 function draw() {
   const { el } = V;
-  const keep = (r) => !V.faOnly || r.mates.some((y) => ownerOf(y.pid).fa);
+  V.open ||= new Set();
   const isOut = (r) => OUT.has(V.dump[r.x.pid]?.injury_status || "");
   const isQ = (r) => (V.dump[r.x.pid]?.injury_status || "") === "Questionable";
-  const now = V.rows.filter((r) => (isOut(r) || isQ(r)) && keep(r)).sort((p, q) => (isOut(q) - isOut(p)) || q.x.fpg - p.x.fpg);
-  const watch = V.rows.filter((r) => !isOut(r) && !isQ(r) && keep(r));
+  const now = V.rows.filter((r) => isOut(r) || isQ(r)).sort((p, q) => (isOut(q) - isOut(p)) || q.x.fpg - p.x.fpg);
+  const watch = V.rows.filter((r) => !isOut(r) && !isQ(r));
   el.innerHTML = `
     <div class="h-head"><h2>Backup watchlist</h2><button class="chip" id="bk-close">Back</button></div>
     <p class="muted rk-sub">When a key player sits, who takes his role? Built from the games his team has already played <b>without</b> him this season:
       each teammate's points and minutes in those games vs the games he played. <b>Takes the role</b> = one teammate soaks up a big share of his minutes;
       <b>Shared role</b> = the minutes get split (the Jaxson Hayes case: a claim that disappoints). <b>Worth a claim</b> = takes the role, is a free agent,
-      and scored at least ${f1(V.bar)} FP/G without him (your 10th best player now).</p>
-    <div class="rk-controls"><label class="f"><input type="checkbox" id="bk-fa"${V.faOnly ? " checked" : ""}> Only show backups who are free agents</label></div>
+      and scored at least ${f1(V.bar)} FP/G without him (your 10th best player now). Tap a player for every candidate on his team; blank = no games without him yet.</p>
+    <div class="rk-controls"><label class="f"><input type="checkbox" id="bk-fa"${V.faOnly ? " checked" : ""}> Only list candidates who are free agents</label></div>
     <section class="ta-card"><h3>Out or questionable now</h3>
       ${now.length ? now.map(rowHtml).join("") : '<p class="muted">No key player is listed out or questionable right now.</p>'}</section>
-    <section class="ta-card"><h3>Watchlist: key players who've missed games</h3>
+    <section class="ta-card"><h3>Watchlist: every key player</h3>
       <p class="muted rk-sub">Most games missed first: the injury-prone ones. Decide now which backups are worth your #1, so you can act the minute news drops.</p>
       ${watch.map(rowHtml).join("") || '<p class="muted">Nothing to show.</p>'}</section>
     <p class="muted rk-sub">Small samples swing: 3–4 games without him is a hint, not proof. A trade or a coach's change can make old games out of date.</p>`;
   el.querySelector("#bk-close").onclick = () => V.onClose?.();
   el.querySelector("#bk-fa").onchange = (e) => { V.faOnly = e.target.checked; draw(); };
+  for (const d of el.querySelectorAll("details.bk-row")) d.ontoggle = () => { if (d.open) V.open.add(d.dataset.pid); else V.open.delete(d.dataset.pid); };
 }
