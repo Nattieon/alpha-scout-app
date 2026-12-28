@@ -6,6 +6,7 @@
 <title>Alpha Scout Lock-In</title>
 <meta name="description" content="Lock or pass? Live Sleeper Lock-In calls for your matchup.">
 <meta name="theme-color" content="#14171b">
+<script>try{var t=localStorage.getItem("as.theme");if(t==="dark"||t==="light")document.documentElement.dataset.theme=t;}catch(e){}</script>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Lock-In">
@@ -28,9 +29,14 @@
   color-scheme: dark;
 }
 @media (prefers-color-scheme: light) {
-  :root { --bg: #f4f5f2; --surface: #ffffff; --raised: #eef0ec; --line: #dde1dc; --fg: #15191d; --muted: #5d666e; --faint: #8b939a;
+  :root:not([data-theme="dark"]) { --bg: #f4f5f2; --surface: #ffffff; --raised: #eef0ec; --line: #dde1dc; --fg: #15191d; --muted: #5d666e; --faint: #8b939a;
           --accent: #d9631c; --lock: #0f9a72; --pass: #b77c06; --risk: #d23b3b; --live: #2f63d6; --lock-ink: #fff; --pass-ink: #fff; color-scheme: light; }
 }
+/* Manual choice from the header button (saved in this browser) wins over the device setting. */
+:root[data-theme="light"] { --bg: #f4f5f2; --surface: #ffffff; --raised: #eef0ec; --line: #dde1dc; --fg: #15191d; --muted: #5d666e; --faint: #8b939a;
+          --accent: #d9631c; --lock: #0f9a72; --pass: #b77c06; --risk: #d23b3b; --live: #2f63d6; --lock-ink: #fff; --pass-ink: #fff; color-scheme: light; }
+.bar-r { display: flex; align-items: center; gap: 8px; }
+.theme { min-width: 36px; justify-content: center; font-size: 15px; line-height: 1; }
 * { box-sizing: border-box; }
 html, body { margin: 0; }
 body { background: var(--bg); color: var(--fg); font: 15px/1.45 var(--body); -webkit-font-smoothing: antialiased;
@@ -367,7 +373,10 @@ details.settings .cushion { margin-top: 12px; }
 <div class="wrap">
   <header class="bar">
     <a class="brand" href="./" id="home"><b>ALPHA SCOUT</b><span>Lock-In</span></a>
-    <button class="chip" id="who" hidden aria-expanded="false" aria-controls="switcher"></button>
+    <div class="bar-r">
+      <button class="chip" id="who" hidden aria-expanded="false" aria-controls="switcher"></button>
+      <button class="chip theme" id="theme" type="button" aria-label="Switch dark / light mode" title="Dark / light mode"></button>
+    </div>
   </header>
   <nav class="nav" id="nav" hidden aria-label="Views">
     <button id="nav-dash" aria-current="page">Matchup</button>
@@ -454,5 +463,27 @@ details.settings .cushion { margin-top: 12px; }
   </main>
 </div>
 <script type="module" src="js/app.js?v=__V__"></script>
+<script>
+// Dark / light switch: follows the device until tapped, then remembers the choice in this browser.
+(function () {
+  var root = document.documentElement, btn = document.getElementById("theme");
+  var meta = document.querySelector('meta[name="theme-color"]');
+  function current() { return root.dataset.theme || (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark"); }
+  function paint() {
+    var t = current();
+    btn.textContent = t === "dark" ? "\u2600" : "\u263E";
+    btn.setAttribute("aria-label", t === "dark" ? "Switch to light mode" : "Switch to dark mode");
+    if (meta) meta.setAttribute("content", t === "dark" ? "#14171b" : "#f4f5f2");
+  }
+  btn.addEventListener("click", function () {
+    var next = current() === "dark" ? "light" : "dark";
+    root.dataset.theme = next;
+    try { localStorage.setItem("as.theme", next); } catch (e) {}
+    paint();
+  });
+  try { matchMedia("(prefers-color-scheme: light)").addEventListener("change", paint); } catch (e) {}
+  paint();
+})();
+</script>
 </body>
 </html>
