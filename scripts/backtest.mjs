@@ -13,6 +13,7 @@ const logOf = (pid) => logCache[pid] ||= ["2025", "2026"].flatMap((s) => { try {
 const shift = (d, n) => { const x = new Date(`${d}T12:00:00Z`); x.setUTCDate(x.getUTCDate() + n); return x.toISOString().slice(0, 10); };
 const cfg = { ...DEFAULTS, b2bFlags: {}, ...(cfgArg ? JSON.parse(cfgArg) : {}) };
 const calls = [];
+const wins = [];   // the matchup win % each night, to check against how the week really ended (WINDUMP=file)
 const lineupNote = {};
 const weeks = fs.readdirSync(L).filter((d) => /^w\d+$/.test(d)).sort();
 for (const w of weeks) {
@@ -82,6 +83,7 @@ for (const w of weeks) {
     for (const m of matchups) if (m.matchup_id) (ids.get(m.matchup_id) || ids.set(m.matchup_id, []).get(m.matchup_id)).push(m.roster_id);
     for (const rids of ids.values()) {
       const m = buildModel({ ...rawD, viewRosterId: Math.min(...rids) }, null, cfg, B.marks[Dn]);
+      if (m.win != null && m.me && m.opp) wins.push({ w, d: Dn, a: m.me.rosterId, b: m.opp.rosterId, win: m.win });
       for (const t of [m.me, m.opp].filter(Boolean)) for (const sl of t.slots) {
         if (!sl.call || !sl.contGames?.length || sl.forcedPass) continue;
         const key = `${t.rosterId}:${sl.pid}:${sl.lastDone?.date}`;
@@ -113,3 +115,4 @@ console.log(line("  LOCK on his bottom-half game", calls.filter((c) => c.v === "
 console.log(line("  your team", calls.filter((c) => c.rid === 7)));
 for (const w of [...new Set(calls.map((c) => c.w))]) console.log(line(`  ${w}`, calls.filter((c) => c.w === w)));
 if (process.env.DUMP) fs.writeFileSync(process.env.DUMP, JSON.stringify(calls));
+if (process.env.WINDUMP) fs.writeFileSync(process.env.WINDUMP, JSON.stringify(wins));

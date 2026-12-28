@@ -27,6 +27,14 @@ Read this first. It carries the decisions and context from earlier sessions so a
 - Also tested Dec 16, rejected: "lock any game above his season average" = 72,372 (-1,645 ± 727 vs main). Same as main with 1 game left; loses with 2-3 games left because it locks barely-above-average games too early. Fixed thresholds of 1.1x-1.4x average were worse too (best 1.1x: 72,812). Never locking: 58,481; always locking tonight: 61,828.
 - When asked: report calls the rule changed this week and how they turned out, rerun the backtest including the newest finished week, and recommend promote / tweak / drop.
 
+## Lab experiment 2: per-minute score ranges (built Dec 28, his idea)
+- Why: a check on 2,468 games showed the tool's ranges were too narrow, worst for players Sleeper projects under 30 (they beat the "top 10%" line 21% of the time) and those projections ran 3-4 low. His point: low-end players spike with minutes / rotation changes. Data agreed: under-30 projections get 8+ extra minutes in 13% of games (1-4% for others), and minutes are the biggest driver of a game's score.
+- What (js/model.js `PM`, `perMinuteShape`, used in futureGames): mean = half Sleeper + half (his points-per-minute, half last 10 / half season) x expected minutes (half Sleeper's minutes, half his last 10); projections under 30 nudged up (lowShift 0.08). Range = his per-minute swings x minutes swings (his own last 20 + a league table per projection tier), widened per tier (stretch 1.2 / 1.1 / 1.1, fitted on Nov games, checked on Dec). Wider ranges for both teams' low-end players also move every other lock call, because calls are made on matchup win %.
+- Range check on December games (not used for fitting): top/bottom 10% landed 10% / 11% (was 13% / 12%); under-30 players' top 10% now 10% (was 21%).
+- Backtest weeks 1-9, all rosters, real nightly lineups: points if followed 85,634 vs old lab 85,389 vs main 85,277. Matched calls: +80 ± 316 vs old lab, +192 ± 345 vs main, so a wash so far (better ranges, not yet more points). Win % calibration unchanged (Brier 0.161 both; 70%+ calls stated 90%, right 85%).
+- `scripts/backtest.mjs` now also writes each night's matchup win % with WINDUMP=file.
+- Status: lab only; promote only if he agrees. Keep watching as weeks are added.
+
 ## Rankings (js/rankings.js)
 - Modes: points per game (default, also the lineup badges), **Lock-In value**, season total.
 - Lock-In value = FP/G × spike factor. Spike factor = (V3 + V4)/2 of the lock math run on his games ÷ his average, blended with the league pool (every game of the top 150 players by FP/G with 8+ games, as game/avg; deep-bench players are left out because they swing far more and inflated everyone's factor), weighted n : 10. Typical ≈ ×1.28. Trade math should use `rankPlayers(..., { by: "lock" })` from js/rankings.js so it matches the site.

@@ -8,6 +8,40 @@ import { chainOf } from "./chains.js?v=__V__";
 export const BIG_GAME = 0.8;
 export const DEFAULTS = { baseDnp: 0.04, pairRest: 0.19, injuryDecay: 0.7, mode: "win", cvPrior: 0.30, projBasis: "next", oppSwaps: true, cushion: 0, b2bFlags: {} };
 
+// ------------------------------------------------------------------ per-minute ranges (lab, Dec 28)
+// A game's points = points per minute x minutes, and both swing. Minutes swing most for low-projected
+// players (rotation changes, injuries ahead of them): they get 8+ extra minutes in 13% of games vs 1-4%
+// for better players. minRatios = game minutes / expected minutes over 2,468 games this season,
+// 21 quantiles per Sleeper-projection tier (<30, 30-45, 45+). stretch widens each tier's range so the
+// tails come out right when tested on games the numbers weren't fitted to (top/bottom 10% about 10% each).
+// lowShift: Sleeper projections under 30 run 3-4 points low, so they are nudged up.
+export const PM = {
+  on: true, tiers: [30, 45], stretch: [1.2, 1.1, 1.1], lowShift: 0.08,
+  minRatios: [
+    [0.607, 0.737, 0.806, 0.858, 0.89, 0.919, 0.947, 0.981, 1.012, 1.046, 1.073, 1.1, 1.117, 1.145, 1.165, 1.187, 1.207, 1.246, 1.291, 1.387, 1.507],
+    [0.595, 0.742, 0.806, 0.846, 0.882, 0.912, 0.94, 0.964, 0.985, 1.003, 1.02, 1.038, 1.054, 1.069, 1.085, 1.108, 1.129, 1.154, 1.176, 1.212, 1.285],
+    [0.685, 0.774, 0.831, 0.877, 0.907, 0.933, 0.954, 0.974, 0.991, 1.003, 1.013, 1.028, 1.041, 1.054, 1.064, 1.08, 1.089, 1.104, 1.123, 1.151, 1.225],
+  ],
+};
+const pmTier = (proj) => (proj < PM.tiers[0] ? 0 : proj < PM.tiers[1] ? 1 : 2);
+const stretchShape = (shape, k) => {
+  const s = shape.map((x) => Math.max(0, 1 + k * (x - 1)));
+  const m = s.reduce((t, x) => t + x, 0) / s.length;
+  return m > 0 ? s.map((x) => x / m) : shape;
+};
+/** 41 equally likely ratios (mean 1) of (game rate / his rate) x (game minutes / expected minutes). */
+export function perMinuteShape(rateRatios, minRatios, tier) {
+  const rate = buildShape(rateRatios, { cvPrior: 0.25, pseudo: 8, q: 21 });
+  const mins = buildShape([...minRatios, ...PM.minRatios[tier]], { cvPrior: 0.15, pseudo: 4, q: 21 });
+  const prod = [];
+  for (const a of rate) for (const b of mins) prod.push(a * b);
+  prod.sort((x, y) => x - y);
+  const q = Array.from({ length: 41 }, (_, k) => prod[Math.floor(((k + 0.5) / 41) * prod.length)]);
+  const m = q.reduce((t, x) => t + x, 0) / q.length;
+  return stretchShape(q.map((x) => x / m), PM.stretch[tier]);
+}
+const cvOfShape = (shape) => Math.sqrt(shape.reduce((t, r) => t + (r - 1) ** 2, 0) / shape.length);
+
 // ------------------------------------------------------------------ scoring
 const BONUS = {
   bonus_pt_40p: (s) => (s.pts || 0) >= 40, bonus_pt_50p: (s) => (s.pts || 0) >= 50,
@@ -116,6 +150,25 @@ export function buildModel(raw, myUserId, cfg = {}, marks = {}) {
     const cv = Math.sqrt(shape.reduce((t, r) => t + (r - 1) ** 2, 0) / shape.length);
     const histFps = history.map((g) => g.fp);
 
+    // Per-minute inputs from this season's games (rate = points per minute; minutes = his recent load).
+    const seasonNow = seasonOf(today);
+    const minLog = log.filter((g) => seasonOf(g.date) === seasonNow && (g.stats?.min || 0) > 0)
+      .map((g) => ({ fp: fantasyPoints(g.stats, scoring), min: g.stats.min })).filter((g) => g.fp !== null);
+    for (const [d, row] of Object.entries(actual[pid] || {}))
+      if (!logDates.has(d) && (row.stats?.min || 0) > 0) minLog.push({ fp: fantasyPoints(row.stats, scoring), min: row.stats.min });
+    let pm = null;
+    const rated = minLog.filter((g) => g.min >= 8);
+    if (PM.on && rated.length >= 5) {
+      const sumF = (a) => a.reduce((t, g) => t + g.fp, 0), sumM = (a) => a.reduce((t, g) => t + g.min, 0);
+      const rateS = sumF(rated) / sumM(rated), l10 = rated.slice(-10), rate10 = sumF(l10) / sumM(l10);
+      const recent = minLog.slice(-20).map((g) => g.min), minAvg = recent.reduce((t, x) => t + x, 0) / recent.length;
+      const min10 = minLog.slice(-10).reduce((t, g) => t + g.min, 0) / Math.min(10, minLog.length);
+      const rateRatios = rateS > 0 ? rated.map((g) => g.fp / g.min / rateS) : [];
+      const ownMin = minAvg > 0 ? recent.map((x) => x / minAvg) : [];
+      const shapes = {};
+      pm = { rateS, rate10, min10, shapeFor: (t) => (shapes[t] ||= perMinuteShape(rateRatios, ownMin, t)) };
+    }
+
     // Availability: every completed team game in his log, played or not.
     const seasonStart = raw.schedule.reduce((m, g) => (g.date < m ? g.date : m), "9999-12-31");
     const completed = new Set(raw.schedule.filter((g) => g.status === "complete").flatMap((g) => [`${g.home?.team}@${g.date}`, `${g.away?.team}@${g.date}`]));
@@ -137,11 +190,12 @@ export function buildModel(raw, myUserId, cfg = {}, marks = {}) {
       const projFp = prow ? fantasyPoints(prow.stats, scoring, { projected: true }) : null;
       const fp = row ? fantasyPoints(row.stats, scoring) : null;
       const played = !!row && (row.stats?.min || 0) > 0;
-      return { ...g, fp: g.status === "complete" ? (played ? fp : 0) : fp, played, projFp, projectedOut: !!prow && projFp === null, live: g.status !== "complete" && g.status !== "pre_game" };
+      const projMin = prow?.stats?.sp ? prow.stats.sp / 60 : null;
+      return { ...g, fp: g.status === "complete" ? (played ? fp : 0) : fp, played, projFp, projMin, projectedOut: !!prow && projFp === null, live: g.status !== "complete" && g.status !== "pre_game" };
     });
 
     const p = { pid, name, team, injury, pos: (meta.fantasy_positions || [meta.position]).filter(Boolean).join("/"),
-      ratio, cv, shape, pct, nHistory: histFps.length, actualAvg, pBar, games, teamDates, n,
+      ratio, cv, shape, pm, pct, nHistory: histFps.length, actualAvg, pBar, games, teamDates, n,
       // one of his best games: the score at his top-20% mark (needs 5+ logged games)
       bigAt: histFps.length >= 5 ? [...histFps].sort((a, b) => a - b)[Math.min(histFps.length - 1, Math.floor(BIG_GAME * histFps.length))] : null,
       avail, playedOn, flagged: !!c.b2bFlags?.[pid],
@@ -167,6 +221,16 @@ export function buildModel(raw, myUserId, cfg = {}, marks = {}) {
     });
     return fut.map((g, i) => {
       const base = g.projFp ?? (p.pBar || p.actualAvg);
+      if (p.pm && base > 0) {
+        // Half Sleeper's number, half his own rate x expected minutes; low projections nudged up;
+        // the range comes from his per-minute and minutes swings for this projection tier.
+        const expMin = g.projMin ? 0.5 * g.projMin + 0.5 * p.pm.min10 : p.pm.min10;
+        let mu = 0.5 * base + 0.5 * (0.5 * p.pm.rate10 + 0.5 * p.pm.rateS) * expMin;
+        if (base < PM.tiers[0]) mu += PM.lowShift * ((PM.tiers[0] - base) / PM.tiers[0]) * base;
+        mu = Math.max(mu, 0);
+        const shape = p.pm.shapeFor(pmTier(base));
+        return { mu, sigma: Math.max(cvOfShape(shape) * mu, 4), shape, ...risks[i], date: g.date, tip: g.tip || null, opp: g.opp, home: g.home, pid: p.pid };
+      }
       const mu = Math.max(base * p.ratio, 0);
       return { mu, sigma: Math.max(p.cv * mu, 4), shape: p.shape, ...risks[i], date: g.date, tip: g.tip || null, opp: g.opp, home: g.home, pid: p.pid };
     });
