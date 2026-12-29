@@ -10,7 +10,7 @@ rank,name,team,pos,games,fpPerGame,lockValue,spikeFactor,lockRank,total,minPerGa
 9,Alperen Şengün,HOU,C/PF,28,58.04,71.48,1.232,11,1625.05,33.34,63.01,RISS MVP,11,2
 10,Jayson Tatum,BOS,PF/SF,30,57.84,71.56,1.237,10,1735.15,35.23,61.29,RISS MVP,8,-2
 11,Cade Cunningham,DET,PG,15,57.54,73.76,1.282,7,863.1,34.82,65.43,Jason’s crush,9,-2
-12,Anthony Davis,WAS,C/PF,27,56.54,68.18,1.206,13,1526.6,34.53,56.13,TooHot2Randle,10,-2
+12,Anthony Davis,GSW,C/PF,27,56.54,68.18,1.206,13,1526.6,34.53,56.13,TooHot2Randle,10,-2
 13,Stephen Curry,GSW,PG,19,56.33,70.91,1.259,12,1070.35,28.46,54.12,Playoff MVP,13,0
 14,Franz Wagner,ORL,PF/SF,23,54.88,67.9,1.237,14,1262.25,35.6,56.19,Nhà Vua 👨🏾‍🦲,14,0
 15,Karl-Anthony Towns,NYK,C/PF,30,54.24,64.71,1.193,15,1627.05,33.2,56.61,Akari my beloved,15,0
@@ -110,7 +110,7 @@ rank,name,team,pos,games,fpPerGame,lockValue,spikeFactor,lockRank,total,minPerGa
 109,Grayson Allen,CHA,SF/SG,26,31.26,41.55,1.329,103,812.75,28.35,36.03,High School Team,104,-5
 110,Kel'el Ware,MIL,C/PF,33,31.24,43.05,1.378,95,1031,23.58,42.26,Jason’s crush,117,7
 111,Christian Braun,DEN,SF/SG,30,31.24,40.65,1.301,116,937.15,31.61,24.7,Playoff MVP,106,-5
-112,Tre Jones,CHI,PG/SF/SG,31,31.16,39.21,1.258,130,966.1,20.48,35.47,Jason’s crush,113,1
+112,Tre Jones,CHI,PG/SF/SG,31,31.16,39.21,1.258,130,966.1,20.48,35.47,Free agent,113,1
 113,Rudy Gobert,MIN,C,32,31.15,40.13,1.288,119,996.95,31.14,45.89,Nhà Vua 👨🏾‍🦲,132,19
 114,P.J. Washington,DAL,C/PF/SF,22,31.09,41.19,1.325,106,684.05,30.47,34.26,Free agent,111,-3
 115,Saddiq Bey,NOP,PF/SF,34,31.09,40.98,1.318,110,1056.9,28.39,32.42,Jason’s crush,120,5
@@ -132,7 +132,7 @@ rank,name,team,pos,games,fpPerGame,lockValue,spikeFactor,lockRank,total,minPerGa
 131,Mikel Brown Jr.,BKN,PG/SG,27,29.39,38.39,1.306,135,793.6,26.98,33.42,RISS MVP,127,-4
 132,Rui Hachimura,DEN,PF/SF,25,29.32,37.42,1.276,142,733,29.61,25.52,Free agent,126,-6
 133,Tari Eason,HOU,SF/SG,31,29.11,37.34,1.283,145,902.35,24.27,38.57,Jason’s crush,133,0
-134,Kelly Oubre Jr.,IND,PF/SF,30,28.86,37.21,1.289,146,865.85,26.41,27.08,Free agent,128,-6
+134,Kelly Oubre Jr.,IND,PF/SF,30,28.86,37.21,1.289,146,865.85,26.41,27.08,Jason’s crush,128,-6
 135,Dejounte Murray,PHX,PG/SG,19,28.82,41,1.422,109,547.65,27.44,28.28,Bạch Quốc Công,122,-13
 136,Bones Hyland,MIN,PG/SG,29,28.63,39.37,1.375,128,830.35,17.92,37.92,Playoff MVP,136,0
 137,Mikal Bridges,NYK,PF/SF/SG,32,28.55,38.57,1.351,134,913.65,30.62,40.43,Tinder date,147,10
@@ -189,7 +189,7 @@ rank,name,team,pos,games,fpPerGame,lockValue,spikeFactor,lockRank,total,minPerGa
 188,Cam Thomas,UTA,PG/SG,12,22.93,30.11,1.313,198,275.2,16.72,27.63,Free agent,,
 189,Jerami Grant,MEM,PF/SF,24,22.81,29.7,1.302,201,547.35,21.92,24.51,Free agent,193,4
 190,Isaiah Stewart,MEM,C/PF,28,22.69,30.65,1.351,192,635.3,18.78,25.74,Free agent,190,0
-191,Draymond Green,GSW,C/PF,24,22.57,29.19,1.293,205,541.7,25.86,19.92,Free agent,187,-4
+191,Draymond Green,WAS,C/PF,24,22.57,29.19,1.293,205,541.7,25.86,19.92,Free agent,187,-4
 192,Dennis Schröder,CHA,PG/SG,20,22.53,31.53,1.399,185,450.65,25.15,30.82,Free agent,224,32
 193,Meleek Thomas,CLE,PG/SF/SG,28,22.43,28.87,1.287,208,628.15,21.28,11.71,Free agent,176,-17
 194,Isaiah Jackson,LAC,C,26,22.38,30.58,1.367,193,581.8,16.07,15.18,Free agent,194,0
