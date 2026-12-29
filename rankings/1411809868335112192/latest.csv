@@ -99,7 +99,7 @@ rank,name,team,pos,games,fpPerGame,lockValue,spikeFactor,lockRank,total,minPerGa
 98,CJ McCollum,ATL,PG/SG,14,32.8,42.25,1.288,100,459.15,26.41,34.35,Free agent,97,-1
 99,Brandon Ingram,LAC,PF/SF/SG,14,32.66,43.84,1.342,88,457.2,29.68,23.24,High School Team,87,-12
 100,Matas Buzelis,CHI,PF/SF,31,32.63,41.01,1.257,108,1011.6,27.99,33.17,Bạch Quốc Công,98,-2
-101,Isaiah Hartenstein,OKC,C/PF,29,32.36,40.67,1.257,113,938.4,27.41,38.8,Free agent,107,6
+101,Isaiah Hartenstein,OKC,C/PF,29,32.36,40.67,1.257,113,938.4,27.41,38.8,Playoff MVP,107,6
 102,Jusuf Nurkić,UTA,C,12,32.28,40.93,1.268,111,387.35,21.02,27.16,Bạch Quốc Công,94,-8
 103,Daniel Gafford,DAL,C,30,32.1,43.41,1.352,94,963.05,24.85,30.95,Hoá Đơn ,104,1
 104,Isaiah Joe,DET,SF/SG,21,32.1,42.9,1.337,96,674.05,26.85,32.21,RISS MVP,112,8
@@ -132,7 +132,7 @@ rank,name,team,pos,games,fpPerGame,lockValue,spikeFactor,lockRank,total,minPerGa
 131,Rui Hachimura,DEN,PF/SF,25,29.32,37.42,1.276,142,733,29.61,25.52,Free agent,126,-5
 132,Tari Eason,HOU,SF/SG,31,29.11,37.33,1.283,145,902.35,24.27,38.57,Jason’s crush,134,2
 133,Payton Pritchard,BOS,PG/SG,29,28.94,37.56,1.298,140,839.2,28.46,26.61,Akari my beloved,131,-2
-134,Kelly Oubre Jr.,IND,PF/SF,30,28.86,37.2,1.289,147,865.85,26.41,27.08,Playoff MVP,128,-6
+134,Kelly Oubre Jr.,IND,PF/SF,30,28.86,37.2,1.289,147,865.85,26.41,27.08,Free agent,128,-6
 135,Bones Hyland,MIN,PG/SG,29,28.63,39.37,1.375,126,830.35,17.92,37.92,Playoff MVP,136,1
 136,Mikal Bridges,NYK,PF/SF/SG,32,28.55,38.56,1.351,133,913.65,30.62,40.43,Hoá Đơn ,147,11
 137,De'Andre Hunter,SAC,PF/SF,28,28.51,39.59,1.389,122,798.25,33.93,26.9,Free agent,124,-13
