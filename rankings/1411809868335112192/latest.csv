@@ -92,7 +92,7 @@ rank,name,team,pos,games,fpPerGame,lockValue,spikeFactor,lockRank,total,minPerGa
 91,Moussa Diabaté,CHA,C/PF,26,33.67,42.27,1.255,97,875.45,29.7,23.17,Playoff MVP,92,1
 92,Daniss Jenkins,DET,PG/SG,32,33.39,43.71,1.309,91,1068.45,31.51,34.35,Akari my beloved,93,1
 93,Aday Mara,OKC,C/PF,28,33.32,44.04,1.322,88,933,24.64,44.43,RISS MVP,97,4
-94,De'Aaron Fox,SAS,PG,23,33.12,44.2,1.334,87,761.85,29.27,36.47,Tinder date,95,1
+94,De'Aaron Fox,SAS,PG,23,33.12,44.2,1.334,87,761.85,29.27,36.47,Free agent,95,1
 95,Brandon Ingram,LAC,PF/SF/SG,15,33.1,43.98,1.329,89,496.55,30.01,27.92,High School Team,94,-1
 96,Jalen Smith,CHI,C/PF,24,33.09,43.66,1.32,92,794.15,25.55,26.66,Playoff MVP,96,0
 97,Andrew Nembhard,IND,PG/SG,29,32.99,41.07,1.245,106,956.85,32.2,25.85,BillVu,88,-9
@@ -138,7 +138,7 @@ rank,name,team,pos,games,fpPerGame,lockValue,spikeFactor,lockRank,total,minPerGa
 137,Mikal Bridges,NYK,PF/SF/SG,32,28.55,38.56,1.351,133,913.65,30.62,40.43,Tinder date,138,1
 138,Jaxson Hayes,UTA,C/PF,29,28.41,37.56,1.322,141,824,23.38,28.04,Free agent,143,5
 139,De'Anthony Melton,GSW,PG/SG,24,28.18,38.24,1.357,134,676.35,23.27,32.99,Free agent,141,2
-140,Quentin Grimes,LAL,SF/SG,31,28.14,40.11,1.425,119,872.3,29.37,26.05,High School Team,154,14
+140,Quentin Grimes,LAL,SF/SG,31,28.14,40.11,1.425,119,872.3,29.37,26.05,Free agent,154,14
 141,Jalen Green,NOP,SF/SG,31,28.04,37.09,1.323,146,869.1,28.13,26.3,Tinder date,135,-6
 142,Myles Turner,MIL,C,19,28.03,37.44,1.336,142,532.55,26.21,33.26,Free agent,144,2
 143,Collin Gillespie,PHX,PG/SG,27,27.91,38.07,1.364,135,753.7,25.37,30.15,Jason’s crush,147,4
@@ -151,7 +151,7 @@ rank,name,team,pos,games,fpPerGame,lockValue,spikeFactor,lockRank,total,minPerGa
 150,Aaron Wiggins,ATL,PF/SF/SG,26,26.97,34.25,1.27,163,701.2,25.67,24.41,Free agent,153,3
 151,Alex Caruso,OKC,PF/SF,22,26.93,36.31,1.348,150,592.4,22.24,24.69,Free agent,157,6
 152,John Collins,DET,C/PF,31,26.8,37.34,1.393,144,830.85,25.28,26.15,Free agent,150,-2
-153,Kingston Flemings,ATL,PG/SG,28,26.58,36.78,1.384,147,744.1,26.4,37.77,Free agent,168,15
+153,Kingston Flemings,ATL,PG/SG,28,26.58,36.78,1.384,147,744.1,26.4,37.77,High School Team,168,15
 154,Cameron Johnson,DEN,PF/SF/SG,28,26.5,34.98,1.32,156,742.05,27.58,20.77,Free agent,148,-6
 155,Aaron Gordon,LAC,C/PF,28,26.44,34.32,1.298,161,740.45,28.08,29.08,Free agent,158,3
 156,Derrick Jones Jr.,DEN,PF/SF,30,26.4,34.73,1.316,157,791.9,26.55,25.9,Free agent,152,-4
@@ -172,7 +172,7 @@ rank,name,team,pos,games,fpPerGame,lockValue,spikeFactor,lockRank,total,minPerGa
 171,Zaccharie Risacher,DAL,SF/SG,31,24.3,32.49,1.337,178,753.3,24.66,29.36,Free agent,169,-2
 172,Obi Toppin,IND,PF/SF,30,24.28,31.81,1.31,185,728.5,20.27,31.33,Free agent,173,1
 173,Brandon Williams,GSW,PG,26,24.21,32.74,1.352,173,629.4,16.25,32.76,Free agent,190,17
-174,Dominick Barlow,PHI,C/PF,15,24.16,32.9,1.362,171,362.4,19.31,23.23,Free agent,193,19
+174,Dominick Barlow,PHI,C/PF,15,24.16,32.9,1.362,171,362.4,19.31,23.23,Tinder date,193,19
 175,Buddy Hield,CHI,SG,30,24.04,34.25,1.425,162,721.15,19.29,23.2,Free agent,171,-4
 176,Keegan Murray,SAC,PF/SF,17,23.96,31.87,1.33,183,407.35,30.68,25.96,Free agent,174,-2
 177,Jordan Goodwin,PHX,SF/SG,28,23.89,30.7,1.285,190,668.95,21.58,27.29,Free agent,183,6
