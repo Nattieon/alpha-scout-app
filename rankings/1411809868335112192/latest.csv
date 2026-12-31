@@ -64,7 +64,7 @@ rank,name,team,pos,games,fpPerGame,lockValue,spikeFactor,lockRank,total,minPerGa
 63,Cam Spencer,MEM,PG/SF/SG,35,38.14,48.98,1.284,58,1334.85,26.79,47.37,RISS MVP,64,1
 64,Brandin Podziemski,GSW,PG/SG,32,38.11,48.71,1.278,60,1219.45,33.32,36.37,Playoff MVP,61,-3
 65,Donovan Clingan,POR,C,33,38.08,48.17,1.265,67,1256.5,27.18,41.72,Nhà Vua 👨🏾‍🦲,68,3
-66,Zach LaVine,SAC,SF/SG,24,37.78,46.91,1.242,77,906.8,31.49,32.96,BillVu,59,-7
+66,Zach LaVine,SAC,SF/SG,24,37.78,46.92,1.242,77,906.8,31.49,32.96,BillVu,59,-7
 67,Onyeka Okongwu,ATL,C/PF,32,37.74,48.34,1.281,66,1207.6,30.43,46.24,Bạch Quốc Công,63,-4
 68,Cameron Boozer,MEM,C/PF,21,37.49,49.33,1.316,57,787.2,28.9,19.81,High School Team,49,-19
 69,Naz Reid,CHA,C/PF,31,37.35,48.93,1.31,59,1157.75,33.22,56.61,Nhà Vua 👨🏾‍🦲,83,14
@@ -100,14 +100,14 @@ rank,name,team,pos,games,fpPerGame,lockValue,spikeFactor,lockRank,total,minPerGa
 99,Andrew Nembhard,IND,PG/SG,29,32.99,41.08,1.245,108,956.85,32.2,25.85,BillVu,88,-11
 100,Isaiah Hartenstein,OKC,C/PF,30,32.85,41.32,1.258,104,985.6,27.55,41.76,Playoff MVP,103,3
 101,Ace Bailey,UTA,PF/SF/SG,34,32.7,41.49,1.269,102,1111.8,30.81,36.25,Nhà Vua 👨🏾‍🦲,98,-3
-102,Matas Buzelis,CHI,PF/SF,33,32.49,40.66,1.251,115,1072.1,28.15,31.49,Bạch Quốc Công,100,-2
+102,Matas Buzelis,CHI,PF/SF,33,32.47,40.65,1.252,116,1071.45,28.15,31.36,Bạch Quốc Công,100,-2
 103,Devin Vassell,SAS,PF/SF/SG,33,31.85,41.32,1.298,103,1050.9,31.44,31.74,Nhà Vua 👨🏾‍🦲,104,1
 104,Paul Reed,DET,C/PF,27,31.79,40.38,1.27,117,858.3,24.18,32.59,Akari my beloved,108,4
 105,Daniel Gafford,DAL,C,31,31.51,42.86,1.36,98,976.8,25.09,26.73,Tinder date,102,-3
 106,Kel'el Ware,MIL,C/PF,34,31.49,43.15,1.37,97,1070.75,23.95,40.67,Jason’s crush,107,1
 107,Jonathan Kuminga,MIN,PF/SF,31,31.44,39.55,1.258,125,974.5,31.74,32.22,Free agent,106,-1
 108,Wendell Carter Jr.,ORL,C/PF,31,31.4,39.78,1.267,123,973.55,31.46,28.26,Free agent,105,-3
-109,Christian Braun,DEN,SF/SG,30,31.24,40.65,1.301,116,937.15,31.61,24.7,Playoff MVP,110,1
+109,Christian Braun,DEN,SF/SG,30,31.24,40.65,1.301,115,937.15,31.61,24.7,Playoff MVP,110,1
 110,Grayson Allen,CHA,SF/SG,27,31.16,41.29,1.325,105,841.45,28.24,31.59,Bạch Quốc Công,114,4
 111,Rudy Gobert,MIN,C,32,31.15,40.13,1.288,119,996.95,31.14,45.89,Nhà Vua 👨🏾‍🦲,123,12
 112,P.J. Washington,DAL,C/PF/SF,22,31.09,41.19,1.325,107,684.05,30.47,34.26,Free agent,109,-3
@@ -150,7 +150,7 @@ rank,name,team,pos,games,fpPerGame,lockValue,spikeFactor,lockRank,total,minPerGa
 149,Peyton Watson,CLE,PF/SF,28,27.55,35.95,1.305,152,771.3,27.07,30.79,Free agent,146,-3
 150,Terrence Shannon Jr.,MIN,PF/SF/SG,23,27.14,35.28,1.3,156,624.3,24.77,28.9,Free agent,151,1
 151,Aaron Wiggins,ATL,PF/SF/SG,26,26.97,34.25,1.27,163,701.2,25.67,24.41,Free agent,153,2
-152,Alex Caruso,OKC,PF/SF,22,26.93,36.31,1.348,151,592.4,22.24,24.69,Free agent,157,5
+152,Alex Caruso,OKC,PF/SF,22,26.93,36.31,1.348,151,592.4,22.24,24.69,Nhà Vua 👨🏾‍🦲,157,5
 153,John Collins,DET,C/PF,31,26.8,37.35,1.393,145,830.85,25.28,26.15,Free agent,150,-3
 154,Kingston Flemings,ATL,PG/SG,28,26.58,36.79,1.384,148,744.1,26.4,37.77,High School Team,168,14
 155,Cameron Johnson,DEN,PF/SF/SG,28,26.5,34.98,1.32,157,742.05,27.58,20.77,Free agent,148,-7
@@ -168,16 +168,16 @@ rank,name,team,pos,games,fpPerGame,lockValue,spikeFactor,lockRank,total,minPerGa
 167,Nic Claxton,CHI,C/PF,23,25.14,32.53,1.294,177,578.25,22.49,36.42,TooHot2Randle,180,13
 168,Jamal Shead,TOR,PG/SG,33,24.9,34.1,1.37,164,821.55,23.88,24.47,High School Team,166,-2
 169,Zach Edey,MEM,C,29,24.89,31.46,1.264,188,721.95,20.56,25.61,BillVu,170,1
-170,Brandon Williams,GSW,PG,27,24.4,32.79,1.344,173,658.8,16.5,35.37,Nhà Vua 👨🏾‍🦲,190,20
+170,Brandon Williams,GSW,PG,27,24.4,32.79,1.344,173,658.8,16.5,35.37,Free agent,190,20
 171,Ja'Kobe Walter,TOR,SF/SG,33,24.37,33.49,1.374,170,804.1,31.04,12.6,Free agent,165,-6
 172,Charles Bassey,GSW,C,32,24.36,32.7,1.342,174,779.55,18.4,18.18,Free agent,163,-9
 173,Zaccharie Risacher,DAL,SF/SG,31,24.3,32.49,1.337,178,753.3,24.66,29.36,Free agent,169,-4
 174,Obi Toppin,IND,PF/SF,30,24.28,31.82,1.31,186,728.5,20.27,31.33,Free agent,173,-1
 175,Buddy Hield,CHI,SG,31,24.06,34.08,1.416,165,745.8,19.36,24.22,Free agent,171,-4
 176,Keegan Murray,SAC,PF/SF,17,23.96,31.87,1.33,184,407.35,30.68,25.96,Free agent,174,-2
-177,Dominick Barlow,PHI,C/PF,16,23.88,32.42,1.358,179,382,19.91,25.29,Tinder date,193,16
-178,Keaton Wagler,LAC,PG/SG,31,23.86,31.82,1.334,185,739.7,21.8,23.91,Free agent,185,7
-179,Sam Merrill,CLE,SF/SG,27,23.83,32.02,1.344,181,643.4,25.5,29.19,Free agent,181,2
+177,Keaton Wagler,LAC,PG/SG,31,23.86,31.82,1.334,185,739.7,21.8,23.91,Free agent,185,8
+178,Sam Merrill,CLE,SF/SG,27,23.83,32.02,1.344,181,643.4,25.5,29.19,Free agent,181,3
+179,Dominick Barlow,PHI,C/PF,16,23.78,32.34,1.36,179,380.5,19.91,24.99,Free agent,193,14
 180,Caleb Martin,DAL,PF/SF/SG,24,23.65,33.6,1.42,169,567.7,23.8,31.4,Free agent,178,-2
 181,Jordan Goodwin,PHX,SF/SG,29,23.6,30.43,1.289,194,684.5,21.77,23.29,Free agent,183,2
 182,Brice Sensabaugh,UTA,PF/SF/SG,34,23.5,33.27,1.415,172,799.1,20.73,15.72,Free agent,172,-10
@@ -202,7 +202,7 @@ rank,name,team,pos,games,fpPerGame,lockValue,spikeFactor,lockRank,total,minPerGa
 201,Gui Santos,GSW,PF/SF,31,21.91,30.16,1.377,197,679.1,21.78,28.69,Free agent,212,11
 202,Javon Small,MEM,PG/SG,27,21.85,30.14,1.379,199,590,17.59,17.22,Free agent,196,-6
 203,Jaylen Wells,MEM,SF/SG,35,21.69,30.16,1.39,198,759.3,25.07,22.07,Free agent,200,-3
-204,Cam Thomas,UTA,PG/SG,13,21.53,28.97,1.346,205,279.95,16.33,19.91,Free agent,,
+204,Cam Thomas,UTA,PG/SG,13,21.53,28.98,1.346,205,279.95,16.33,19.91,Free agent,,
 205,Kenrich Williams,OKC,C/PF/SF,33,21.33,28.29,1.326,214,703.95,23.43,20.59,Free agent,198,-7
 206,Kasparas Jakučionis,MIL,PG/SG,23,21.29,31.89,1.498,182,489.7,17.23,23.33,Free agent,224,18
 207,Robert Williams III,POR,C,26,21.17,28.48,1.345,213,550.3,16.5,23.3,Free agent,208,1
@@ -212,8 +212,8 @@ rank,name,team,pos,games,fpPerGame,lockValue,spikeFactor,lockRank,total,minPerGa
 211,Joan Beringer,MIN,C,25,21,29.39,1.4,202,524.9,17.47,30.2,Free agent,206,-5
 212,DeMar DeRozan,DEN,PF/SF/SG,26,20.95,28.76,1.373,207,544.75,20.71,20.9,Free agent,207,-5
 213,Ziaire Williams,LAL,SF/SG,30,20.33,28.55,1.404,211,610.05,21.65,14.76,Free agent,203,-10
-214,Bennett Stirtz,OKC,PG/SG,33,20.25,28.69,1.417,210,668.35,21.08,21.35,Free agent,218,4
-215,Mitchell Robinson,BOS,C,27,20.21,27.8,1.375,217,545.8,19.31,26.66,Free agent,210,-5
+214,Mitchell Robinson,BOS,C,27,20.33,27.88,1.371,217,548.8,19.31,27.26,Free agent,210,-4
+215,Bennett Stirtz,OKC,PG/SG,33,20.25,28.69,1.417,210,668.35,21.08,21.35,Free agent,218,3
 216,Morez Johnson Jr.,DAL,C/PF,30,20.04,28.48,1.421,212,601.2,20.25,35.74,Free agent,220,4
 217,Collin Sexton,LAL,PG/SG,32,19.96,26.4,1.323,228,638.65,17.13,19.53,Free agent,221,4
 218,Oso Ighodaro,PHX,C,31,19.95,26.69,1.338,225,618.5,22.64,17.37,Free agent,209,-9
@@ -229,21 +229,21 @@ rank,name,team,pos,games,fpPerGame,lockValue,spikeFactor,lockRank,total,minPerGa
 228,Marcus Smart,HOU,PG/SF/SG,27,19.19,26.72,1.393,224,518,22.53,20.98,Free agent,225,-3
 229,Trey Lyles,MIN,C/PF,34,19.01,25.65,1.349,242,646.5,21.06,19.7,Free agent,233,4
 230,Andrew Wiggins,MIA,PF/SF/SG,31,18.99,25.68,1.352,241,588.75,23.11,11.23,Free agent,217,-13
-231,Dean Wade,PHI,PF/SF,22,18.98,25.95,1.367,236,417.5,25.1,19.01,Free agent,230,-1
+231,Dean Wade,PHI,PF/SF,22,18.98,25.95,1.367,237,417.5,25.1,19.01,Free agent,230,-1
 232,Santi Aldama,DAL,PF/SF,22,18.91,26.87,1.421,223,415.95,18.09,26.22,Free agent,247,15
 233,Jamison Battle,TOR,C/PF/SF,29,18.7,25.71,1.375,239,542.25,20.31,23.17,Free agent,231,-2
 234,Bilal Coulibaly,WAS,PF/SF,33,18.67,25.71,1.377,240,616.1,23.59,20.41,Free agent,229,-5
 235,Corey Kispert,ATL,SF/SG,24,18.63,25.53,1.37,244,447.05,17.22,20.31,Free agent,226,-9
 236,Bobby Portis Jr.,MIA,C/PF,33,18.27,24.17,1.323,255,603,17.81,15.84,Free agent,232,-4
-237,Noah Clowney,BKN,C/PF,33,18.25,26,1.425,234,602.4,21.43,11.97,Free agent,228,-9
-238,Taylor Hendricks,MEM,C/PF,30,18.01,26.03,1.445,233,540.45,17.59,20.52,Free agent,245,7
+237,Noah Clowney,BKN,C/PF,33,18.25,26,1.425,235,602.4,21.43,11.97,Free agent,228,-9
+238,Taylor Hendricks,MEM,C/PF,30,18.01,26.03,1.445,234,540.45,17.59,20.52,Free agent,245,7
 239,Mario Hezonja,CLE,PF/SF,24,17.93,26.52,1.479,227,430.4,17.09,7.54,Free agent,239,0
 240,Malik Monk,SAC,PG/SG,27,17.89,26.18,1.464,232,482.9,16.23,19.72,Free agent,241,1
 241,Moritz Wagner,BKN,C,24,17.86,25.16,1.409,248,428.65,15.01,9.34,Free agent,222,-19
-242,Patrick Williams,CHI,PF,24,17.77,24.84,1.397,251,426.55,19.47,21.18,Free agent,237,-5
-243,Scotty Pippen Jr.,MEM,PG,16,17.77,25.96,1.461,235,284.3,16.68,24.19,Free agent,246,3
-244,Ousmane Dieng,MIL,PF/SF/SG,23,17.73,27.6,1.556,218,407.85,18.16,20.49,Free agent,240,-4
-245,Anfernee Simons,PHI,PG/SG,34,17.66,25.89,1.466,238,600.35,21.73,23.99,Free agent,249,4
+242,Anfernee Simons,PHI,PG/SG,34,17.78,26.09,1.468,233,604.35,21.73,24.79,Free agent,249,7
+243,Patrick Williams,CHI,PF,24,17.77,24.84,1.397,251,426.55,19.47,21.18,Free agent,237,-6
+244,Scotty Pippen Jr.,MEM,PG,16,17.77,25.96,1.461,236,284.3,16.68,24.19,Free agent,246,2
+245,Ousmane Dieng,MIL,PF/SF/SG,23,17.73,27.6,1.556,218,407.85,18.16,20.49,Free agent,240,-5
 246,Sam Hauser,BOS,PF/SF,34,17.66,24.09,1.364,256,600.3,20.46,9.06,Free agent,235,-11
 247,Mike Conley,BOS,PG,13,17.35,25.21,1.453,247,225.5,11.42,16.58,Free agent,234,-13
 248,Christian Anderson,CHA,PG/SG,31,16.91,25.39,1.502,246,524.1,17.19,18.76,Free agent,256,8
@@ -256,7 +256,7 @@ rank,name,team,pos,games,fpPerGame,lockValue,spikeFactor,lockRank,total,minPerGa
 255,Allen Graves,TOR,C/PF/SF,33,16.55,25.5,1.541,245,546.25,20.86,13.24,Free agent,258,3
 256,Kris Murray,MEM,PF/SF/SG,29,16.5,24.95,1.512,249,478.45,20.16,17.27,Free agent,254,-2
 257,Walter Clayton Jr.,DAL,PG,30,16.49,24.64,1.495,252,494.6,15.74,8.35,Free agent,244,-13
-258,Svi Mykhailiuk,UTA,SF/SG,29,16.43,25.89,1.576,237,476.4,20.78,23.67,Free agent,270,12
+258,Svi Mykhailiuk,UTA,SF/SG,29,16.43,25.89,1.576,238,476.4,20.78,23.67,Free agent,270,12
 259,Kentavious Caldwell-Pope,PHI,PG/SG,34,16.34,23.24,1.422,262,555.6,23.06,12.05,Free agent,248,-11
 260,Nikola Vučević,ORL,C,29,16.14,24.88,1.542,250,468.05,16.15,33.7,Free agent,272,12
 261,Leaky Black,SAC,PF/SF,24,16.1,24.6,1.528,253,386.45,16.52,11.32,Free agent,260,-1
@@ -295,7 +295,7 @@ rank,name,team,pos,games,fpPerGame,lockValue,spikeFactor,lockRank,total,minPerGa
 294,Gary Payton II,GSW,PG/SF/SG,30,13.67,19.32,1.413,305,410.1,14.71,14.37,Free agent,296,2
 295,Sion James,CHA,SF/SG,31,13.66,19.66,1.439,298,423.55,20.68,17.27,Free agent,305,10
 296,Ebuka Okorie,DET,PG/SG,16,13.59,19.33,1.423,304,217.45,12.34,19.48,Free agent,317,21
-297,Luke Kennard,PHX,PG/SF/SG,27,13.58,20.36,1.499,291,366.7,16.91,10.25,Free agent,277,-20
+297,Luke Kennard,PHX,PG/SF/SG,27,13.53,20.32,1.502,291,365.2,16.91,9.95,Free agent,277,-20
 298,Tyler Kolek,NYK,PG/SG,27,13.48,19.39,1.438,302,364.05,11.94,9.47,Free agent,275,-23
 299,Zyon Pullin,MIN,PG,19,13.42,19.96,1.488,296,254.95,12.37,13.86,Free agent,301,2
 300,Karlo Matković,NOP,C/PF,22,13.42,21.57,1.608,280,295.15,14.96,6.07,Free agent,284,-16
@@ -310,7 +310,7 @@ rank,name,team,pos,games,fpPerGame,lockValue,spikeFactor,lockRank,total,minPerGa
 309,Jose Alvarado,NYK,PG/SG,25,12.47,20.02,1.606,295,311.7,12.95,20.37,Free agent,323,14
 310,Bub Carrington,WAS,PG/SG,28,12.2,19.28,1.58,306,341.65,15.24,15.91,Free agent,332,22
 311,Dylan Cardwell,SAC,C/PF,21,12.15,18.7,1.54,312,255.1,12.19,9.38,Free agent,311,0
-312,Clint Capela,HOU,C,15,12.11,18.93,1.564,307,181.6,10.86,10.21,Free agent,303,-9
+312,Clint Capela,HOU,C,15,12.11,18.94,1.564,307,181.6,10.86,10.21,Free agent,303,-9
 313,Emanuel Sharp,SAC,PG/SG,31,12,17.52,1.46,323,371.95,17.24,9.17,Free agent,306,-7
 314,Will Riley,WAS,PF/SF/SG,30,11.98,20.4,1.702,290,359.45,14.53,26.68,Free agent,335,21
 315,Elijah Harkless,DET,PG/SF/SG,13,11.77,18.65,1.584,313,153.05,10.15,6.3,Free agent,318,3
@@ -412,7 +412,7 @@ rank,name,team,pos,games,fpPerGame,lockValue,spikeFactor,lockRank,total,minPerGa
 ,Yanic Konan Niederhäuser,LAC,C,11,14.95,20.11,1.345,,164.4,14.66,19.46,Free agent,,
 ,Tyler Bilodeau,BKN,PF/SF,8,14.43,22.09,1.531,,115.45,14.19,22.07,Free agent,,
 ,GG Jackson,MEM,PF/SF,12,14.05,22.54,1.604,,168.65,14.99,12.47,Free agent,,
-,DeAndre Jordan,NOP,C,11,13.6,18.9,1.39,,149.55,14.23,7.98,Free agent,,
+,DeAndre Jordan,NOP,C,11,13.91,19.45,1.398,,153.05,14.23,8.68,Free agent,,
 ,Jalen Pickett,LAC,PG/SG,12,12.5,17.84,1.427,,150,11.73,20.35,Free agent,,
 ,Blake Wesley,IND,PG/SG,8,12.42,17.68,1.424,,99.35,14.83,15.53,Free agent,,
 ,Tobe Awaka,CHI,PF/SF,5,12.41,15.8,1.273,,62.05,9.58,12.41,Free agent,,
