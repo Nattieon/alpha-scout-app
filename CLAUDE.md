@@ -18,9 +18,10 @@ Read this first. It carries the decisions and context from earlier sessions so a
 - **Each player's remaining chances are his own.** Starters are pinned to their own slot (`positions: []`); no late-swap or bench backups count toward a starter's chances (he decided this: a swap-in who is much worse only saves you from a 0).
 - `s.ifOut` = one "if he's ruled out" safety line: best bench player who fits and plays after the starter's last game; skips players with p(out) ≥ 0.5; ranked by (1 - p) × projection.
 - Projections = Sleeper projection × recent-form ratio clamped to 0.75–1.25.
+- **Keep a big game** (promoted to main Jan 1, he agreed): any score at or above the player's top-20% game (`BIG_GAME = 0.8`, `bigAt`, 5+ logged games) is locked even if the math says pass, and tonight's bar is capped at `bigAt`. Weeks 1-10 backtest: +96 ± 152 vs the old main (83 calls changed, 46 helped / 37 hurt).
 - Safety cushion slider: effect ≈ 1 - √(V/(V+σ²)) per point, so one point moves a bar only ~0.1. Not a bug.
 
-## Lab experiment being watched (report when he asks)
+## Lab experiment 1 (promoted to main Jan 1)
 - Lab rule "keep a big game": lock any score ≥ the player's 80th-percentile game (`BIG_GAME = 0.8`, `bigAt`), and tonight's bar is capped at `bigAt`.
 - Backtest: `node scripts/backtest.mjs <jsDir> <dataDir>` (experimental branch). It replays every finished week, **all rosters**, using the **real nightly lineups** (mid-week lineup moves matter). Evaluations must always cover every week and every roster, never just his team.
 - Result so far (weeks 1-8, 1,517 decisions, run Dec 16): main 74,017 vs lab 74,063 (+46, noise about ±257, so a wash). Main passing on a top-20% game: 44 times, right 16, net -146.

@@ -596,8 +596,9 @@ function renderDecide(m) {
     const c = s.call, lock = c.verdict === "LOCK";
     const g = s.lastDone;
     const viaSwap = !lock && s.contBy ? `<div class="flip">Pass and swap in <b>${esc(s.contBy.p.name)}</b> (${s.contBy.from === "bench" ? "bench" : `from ${esc(s.contBy.from)}`}, ${s.contBy.games.map((x) => dow(x.date)).join("/")}). The bar counts that swap.</div>` : "";
-    const cushioned = c.cushion > 0 && (c.winIfLock >= c.winIfPass ? "LOCK" : "PASS") !== c.verdict;
-    const flip = cushioned ? `<div class="flip">Plain odds favour ${lock ? "passing" : "locking"}, but your lead is thinner than the ${f1(c.cushion)}-point safety cushion, so the call ${lock ? "locks" : "chases upside"}: win by ${f1(c.cushion)}+ ${pct(c.safeIfLock)} if you lock vs ${pct(c.safeIfPass)} if you pass.</div>`
+    const cushioned = !c.bigGame && c.cushion > 0 && (c.winIfLock >= c.winIfPass ? "LOCK" : "PASS") !== c.verdict;
+    const flip = c.bigGame ? `<div class="flip">One of his best games: a top-20% score for him. The math leaned toward riding, but riding big games has lost more often than not in this league, so keep it.</div>`
+      : cushioned ? `<div class="flip">Plain odds favour ${lock ? "passing" : "locking"}, but your lead is thinner than the ${f1(c.cushion)}-point safety cushion, so the call ${lock ? "locks" : "chases upside"}: win by ${f1(c.cushion)}+ ${pct(c.safeIfLock)} if you lock vs ${pct(c.safeIfPass)} if you pass.</div>`
       : c.matchupFlip ? `<div class="flip">${lock ? "Below his bar, but locking protects your lead." : "Above his bar, but you need upside to come back."}</div>` : "";
     const winRow = c.winIfLock !== undefined ? `
       <div class="duel">
@@ -696,7 +697,8 @@ function renderTonight(m) {
     }
     const liveLine = live ? `<div class="stat"><small>Live now</small><b class="num">${f1(s.liveFp)}</b></div>` : `<div class="stat"><small>Projected tonight</small><b class="num">${f1(s.games?.[0]?.mu)}</b></div>`;
     const benchNote = t.afterBy ? `<div class="flip">If you pass, swap <b>${esc(t.afterBy.p.name)}</b> in (${t.afterBy.from === "bench" ? "bench" : `from ${esc(t.afterBy.from)}`}) for ${t.after.map((x) => dow(x.date)).join("/")}.</div>` : "";
-    const evNote = Math.abs(t.bar - t.evBar) >= 0.5 ? `<div class="flip">Points-only bar is ${f1(t.evBar)}; your matchup moves it to ${f1(t.bar)}.</div>` : "";
+    const evNote = t.bigCap ? `<div class="flip">${f1(t.bar)} is a top-20% game for him, and a game that big is always worth keeping.</div>`
+      : Math.abs(t.bar - t.evBar) >= 0.5 ? `<div class="flip">Points-only bar is ${f1(t.evBar)}; your matchup moves it to ${f1(t.bar)}.</div>` : "";
     return `<article class="card">${head}
       <div class="duel">${liveLine}<div class="stat"><small>Then ${t.after.length} more game${t.after.length > 1 ? "s" : ""}</small><b class="num">${f1(t.after.reduce((a, g) => a + g.mu, 0) / t.after.length)}</b></div></div>
       ${evNote}${benchNote}
