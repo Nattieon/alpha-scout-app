@@ -35,6 +35,17 @@ Read this first. It carries the decisions and context from earlier sessions so a
 - `scripts/backtest.mjs` now also writes each night's matchup win % with WINDUMP=file.
 - Status: lab only; promote only if he agrees. Keep watching as weeks are added.
 
+## Lab experiment 3: stacked absences (built Jan 1, his idea)
+- Why: checked 2,468 games. With one key teammate out (8+ games, 38+ FP/G, 26+ min for that team) players beat Sleeper by only +0.6 (Sleeper already adjusts); with 2+ out they beat it by +4.4 and hit 1.5x their projection 26% of the time vs 12% (47 games, small). Defense-vs-position was also tested and rejected: no link to beating Sleeper (corr -0.01), Sleeper already prices it and the ratings are noise.
+- What (js/model.js `INJ`, `keyTeammates`, `sitsOn`, `widenUpside`): on a game where 2+ of his team's key regulars sit (no Sleeper projection, or listed Out/IR/Suspended), mean x1.08 and upside widened x1.25.
+- Backtest weeks 1-10: changed 8 of 1,982 calls, +16 ± 39. Too rare to judge yet.
+- Player-specific pairs (KAT without OG: 62.1 vs 53.2 FP/G; both his 80+ games came in the 5 OG missed) are not modelled; a with/without split on the lock card was offered, not built.
+
+## All lab experiments, weeks 1-10 backtest (run Jan 1, 1,979-1,982 calls)
+- Points if followed: main 96,599; keep-a-big-game only 96,695; + per-minute 96,936; + stacked absences 96,952.
+- Step by step (matched calls): big-game vs main +96 ± 152 (83 calls changed); per-minute on top +103 ± 333 (265 calls); stacked absences on top +16 ± 39 (8 calls); all three vs main +216 ± 367 (341 calls, 183 helped / 158 hurt).
+- Win % calibration: main Brier 0.162, lab 0.160; 70%+ calls stated 88.7% / right 83.9% (main) vs 89.3% / 84.7% (lab). Still overconfident; cause not found yet.
+
 ## Rankings (js/rankings.js)
 - Modes: points per game (default, also the lineup badges), **Lock-In value**, season total.
 - Lock-In value = FP/G × spike factor. Spike factor = (V3 + V4)/2 of the lock math run on his games ÷ his average, blended with the league pool (every game of the top 150 players by FP/G with 8+ games, as game/avg; deep-bench players are left out because they swing far more and inflated everyone's factor), weighted n : 10. Typical ≈ ×1.28. Trade math should use `rankPlayers(..., { by: "lock" })` from js/rankings.js so it matches the site.

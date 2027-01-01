@@ -19,3 +19,11 @@ test("low-projected players get more upside than stars (minutes swing more)", ()
   assert.ok(top(perMinuteShape(rates, mins, 0)) > top(perMinuteShape(rates, mins, 2)));
   assert.equal(PM.minRatios.length, 3);
 });
+
+import { widenUpside, INJ } from "../js/model.js";
+test("stacked-absence boost widens only the upside and keeps the mean at 1", () => {
+  const s = [0.5, 0.8, 1, 1.2, 1.5];
+  const w = widenUpside(s, INJ.up);
+  assert.ok(Math.abs(w.reduce((a, x) => a + x, 0) / w.length - 1) < 1e-9);
+  assert.ok(w[4] / w[2] > s[4] / s[2]);
+});

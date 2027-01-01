@@ -40,6 +40,13 @@ export function perMinuteShape(rateRatios, minRatios, tier) {
   const m = q.reduce((t, x) => t + x, 0) / q.length;
   return stretchShape(q.map((x) => x / m), PM.stretch[tier]);
 }
+export const INJ = { on: true, games: 8, fpg: 38, min: 26, minOut: 2, boost: 0.08, up: 1.25 };
+/** Widen only the upside of a range (ratios above 1), then re-centre on a mean of 1. */
+export function widenUpside(shape, k) {
+  const s = shape.map((x) => (x > 1 ? 1 + k * (x - 1) : x));
+  const m = s.reduce((t, x) => t + x, 0) / s.length;
+  return s.map((x) => x / m);
+}
 const cvOfShape = (shape) => Math.sqrt(shape.reduce((t, r) => t + (r - 1) ** 2, 0) / shape.length);
 
 // ------------------------------------------------------------------ scoring
@@ -109,6 +116,36 @@ export function buildModel(raw, myUserId, cfg = {}, marks = {}) {
   for (const r of raw.stats) { (actual[r.player_id] ||= {})[r.date] = r; if (r.player) info[r.player_id] ||= { ...r.player, team: r.team || r.player.team }; }
   for (const r of raw.projections) { (proj[r.player_id] ||= {})[r.date] = r; if (r.player) info[r.player_id] = { ...r.player, team: r.team || r.player.team }; }
   const dump = raw.players || {};
+
+  // Stacked absences (lab, Jan 1): when 2+ of a team's key regulars sit, the players left beat Sleeper's
+  // projection by ~4 points and hit 1.5x their projection twice as often (26% vs 12%, 47 games this
+  // season). With one out, Sleeper already adjusts (+0.6), so nothing changes then.
+  const todayStr = raw.today || new Date().toISOString().slice(0, 10);
+  const seasonStart = `${+todayStr.slice(5, 7) >= 8 ? todayStr.slice(0, 4) : +todayStr.slice(0, 4) - 1}-08-01`;
+  let keyByTeam = null;
+  function keyTeammates(team) {
+    if (!keyByTeam) {
+      keyByTeam = {};
+      for (const [pid, log] of Object.entries(raw.logs || {})) {
+        const cur = log.filter((g) => g.team && (g.stats?.min || 0) > 0 && g.date >= seasonStart && g.date < todayStr);
+        if (!cur.length) continue;
+        const t = cur.at(-1).team, mine = cur.filter((g) => g.team === t);
+        const nowTeam = info[pid]?.team || dump[pid]?.team || t;
+        if (mine.length < INJ.games || nowTeam !== t) continue;
+        const fpg = mine.reduce((s, g) => s + (fantasyPoints(g.stats, scoring) || 0), 0) / mine.length;
+        const mpg = mine.reduce((s, g) => s + g.stats.min, 0) / mine.length;
+        if (fpg >= INJ.fpg && mpg >= INJ.min) (keyByTeam[t] ||= []).push(pid);
+      }
+    }
+    return keyByTeam[team] || [];
+  }
+  function sitsOn(pid, date) {
+    const row = proj[pid]?.[date];
+    if (row) return fantasyPoints(row.stats, scoring, { projected: true }) === null;
+    const st = (info[pid] || dump[pid] || {}).injury_status;
+    return st === "Out" || st === "IR" || st === "Suspended";
+  }
+  const keysOut = (team, date, self) => keyTeammates(team).filter((k) => k !== self && sitsOn(k, date)).length;
 
   const playerCache = {};
   function player(pid) {
@@ -219,7 +256,18 @@ export function buildModel(raw, myUserId, cfg = {}, marks = {}) {
       prevPlayed, flagged: p.flagged, injury: p.injury, offset, cfg: availCfg,
       extra: fut.map((g) => (g.projectedOut ? 0.85 : 0)),
     });
+    const stacked = (d) => INJ.on && p.team && keysOut(p.team, d, p.pid) >= INJ.minOut;
     return fut.map((g, i) => {
+      const s = stacked(g.date) ? { k: 1 + INJ.boost, up: INJ.up, keysOut: true } : null;
+      const out = withStack(futureOne(g, i), s);
+      return out;
+    });
+    function withStack(o, s) {
+      if (!s) return o;
+      const shape = widenUpside(o.shape, s.up), mu = o.mu * s.k;
+      return { ...o, mu, shape, sigma: Math.max(cvOfShape(shape) * mu, 4), stacked: true };
+    }
+    function futureOne(g, i) {
       const base = g.projFp ?? (p.pBar || p.actualAvg);
       if (p.pm && base > 0) {
         // Half Sleeper's number, half his own rate x expected minutes; low projections nudged up;
@@ -233,7 +281,7 @@ export function buildModel(raw, myUserId, cfg = {}, marks = {}) {
       }
       const mu = Math.max(base * p.ratio, 0);
       return { mu, sigma: Math.max(p.cv * mu, 4), shape: p.shape, ...risks[i], date: g.date, tip: g.tip || null, opp: g.opp, home: g.home, pid: p.pid };
-    });
+    }
   }
 
   // ---------------------------------------------------------------- slots
